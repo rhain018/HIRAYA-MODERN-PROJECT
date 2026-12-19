@@ -1,0 +1,235 @@
+{
+  "id": "bedroom",
+  "name": "Silid-Tulugan",
+  "mapImage": "dist/assets/bedroom/room-painting.jpg",
+  "width": 1344,
+  "height": 756,
+  "surface": "wood",
+  "spawn": {
+    "x": 783,
+    "y": 555,
+    "dir": 0
+  },
+  "walk": [
+    [
+      384,
+      396,
+      1192,
+      678
+    ],
+    [
+      718,
+      668,
+      848,
+      742
+    ],
+    [
+      340,
+      594,
+      410,
+      650
+    ],
+    [
+      188,
+      476,
+      354,
+      664
+    ]
+  ],
+  "block": [
+    [
+      380,
+      390,
+      536,
+      562
+    ],
+    [
+      474,
+      340,
+      666,
+      444
+    ],
+    [
+      890,
+      340,
+      1200,
+      464
+    ],
+    [
+      1054,
+      468,
+      1205,
+      686
+    ],
+    [
+      130,
+      465,
+      215,
+      565
+    ],
+    [
+      135,
+      588,
+      244,
+      674
+    ]
+  ],
+  "occluders": [
+    {
+      "id": "bed_bottom",
+      "key": "occ_bed_bottom",
+      "x": 110,
+      "y": 674,
+      "w": 1124,
+      "h": 82,
+      "sortY": 742,
+      "fadeOnOverlap": false
+    },
+    {
+      "id": "bed_tv",
+      "key": "occ_bed_tv",
+      "x": 382,
+      "y": 396,
+      "w": 152,
+      "h": 164,
+      "sortY": 558,
+      "fadeOnOverlap": false
+    },
+    {
+      "id": "bed_shelf",
+      "key": "occ_bed_shelf",
+      "x": 1054,
+      "y": 462,
+      "w": 152,
+      "h": 218,
+      "sortY": 676,
+      "fadeOnOverlap": false
+    }
+  ],
+  "npcs": [],
+  "exits": [
+    {
+      "rect": [
+        714,
+        704,
+        854,
+        756
+      ],
+      "to": "dapithapon",
+      "tx": 348,
+      "ty": 442,
+      "dir": 0
+    }
+  ],
+  "lights": [
+    {
+      "x": 760,
+      "y": 315,
+      "r": 215,
+      "color": "rgba(255, 218, 130, 0.24)",
+      "flicker": 0.04
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "capiz",
+      "label": "Bintanang Capiz",
+      "type": "inspect",
+      "x": 758,
+      "y": 360,
+      "ax": 758,
+      "ay": 425,
+      "r": 90,
+      "text": "Tumatagos ang gintong sinag ng hapon sa lumang capiz. Dinig mula rito ang mahinang huni ng hangin mula sa direksyon ng Balete."
+    },
+    {
+      "id": "bed",
+      "label": "Papag at Banig",
+      "type": "inspect",
+      "x": 1030,
+      "y": 405,
+      "ax": 965,
+      "ay": 492,
+      "r": 105,
+      "text": "Maayos nang nakatupi ang kumot sa ibabaw ng banig. Nakahanda na rin ang tsinelas—oras na para bumaba sa Dapithapon."
+    },
+    {
+      "id": "desk",
+      "label": "Mesa, Bentilador at Radyo",
+      "type": "inspect",
+      "x": 565,
+      "y": 375,
+      "ax": 615,
+      "ay": 468,
+      "r": 98,
+      "grantsItem": "notebook",
+      "text": "Bukás ang lumang kuwaderno ni Lola! Nakasulat dito ang lihim ng tatlong batong Baybayin: 'I. Hangin → II. Liwanag → III. Alaala.' Kinuha mo ang Kuwaderno ng Baybayin!"
+    },
+    {
+      "id": "tv",
+      "label": "Lumang TV at Mga Kahon",
+      "type": "inspect",
+      "x": 455,
+      "y": 495,
+      "ax": 565,
+      "ay": 520,
+      "r": 95,
+      "text": "Lumang CRT na inayos noon ni Mang Kardo. Sa tabi nito ay mga kahon ng lumang mapa at piyesa ng transistor."
+    },
+    {
+      "id": "altar",
+      "label": "Altar at Rosaryo",
+      "type": "inspect",
+      "x": 445,
+      "y": 340,
+      "ax": 560,
+      "ay": 458,
+      "r": 95,
+      "text": "Isang tahimik na sulok na may maliit na poon at rosaryo. Paalala ng lola na laging mag-ingat kapag lumalalim na ang dapithapon."
+    },
+    {
+      "id": "shelf",
+      "label": "Aparador at Basket",
+      "type": "inspect",
+      "x": 1125,
+      "y": 565,
+      "ax": 1026,
+      "ay": 575,
+      "r": 95,
+      "text": "Patong-patong na mga lumang aklat ng alamat, baunan, at bagong labang damit sa basket."
+    },
+    {
+      "id": "bath",
+      "label": "Banyo (Lababo at Timba)",
+      "type": "inspect",
+      "x": 200,
+      "y": 550,
+      "ax": 270,
+      "ay": 545,
+      "r": 105,
+      "text": "Malamig ang asul na tiles ng banyo. Punô na ng malinaw na tubig ang timba at may nakahandang tabo sa gilid."
+    },
+    {
+      "id": "door",
+      "label": "Lumabas sa Dapithapon",
+      "type": "exit",
+      "x": 783,
+      "y": 715,
+      "ax": 783,
+      "ay": 700,
+      "r": 85,
+      "to": "dapithapon",
+      "tx": 348,
+      "ty": 442,
+      "dir": 0
+    }
+  ],
+  "coins": [
+    {
+      "id": "coin_bed_1",
+      "x": 962,
+      "y": 568,
+      "val": 5
+    }
+  ]
+}

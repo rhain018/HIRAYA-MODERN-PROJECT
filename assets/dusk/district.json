@@ -1,0 +1,343 @@
+{
+  "id": "dapithapon",
+  "name": "Dapithapon District",
+  "mapImage": "dist/assets/dusk/dapithapon-map.jpg",
+  "width": 1344,
+  "height": 756,
+  "surface": "asphalt",
+  "spawn": {
+    "x": 348,
+    "y": 442,
+    "dir": 0
+  },
+  "walk": [
+    [
+      56,
+      392,
+      1338,
+      608
+    ],
+    [
+      316,
+      376,
+      382,
+      412
+    ],
+    [
+      822,
+      124,
+      930,
+      412
+    ],
+    [
+      808,
+      118,
+      944,
+      168
+    ],
+    [
+      616,
+      374,
+      682,
+      412
+    ]
+  ],
+  "block": [
+    [
+      486,
+      376,
+      576,
+      414
+    ],
+    [
+      716,
+      376,
+      824,
+      414
+    ],
+    [
+      944,
+      376,
+      1054,
+      414
+    ],
+    [
+      718,
+      434,
+      772,
+      470
+    ],
+    [
+      398,
+      400,
+      446,
+      436
+    ],
+    [
+      580,
+      376,
+      614,
+      404
+    ],
+    [
+      684,
+      376,
+      712,
+      404
+    ]
+  ],
+  "occluders": [
+    {
+      "id": "dusk_fg",
+      "key": "occ_dusk_fg",
+      "x": 0,
+      "y": 602,
+      "w": 1344,
+      "h": 154,
+      "sortY": 638,
+      "fadeOnOverlap": false
+    },
+    {
+      "id": "dusk_awning",
+      "key": "occ_dusk_awning",
+      "x": 520,
+      "y": 268,
+      "w": 275,
+      "h": 74,
+      "sortY": 395,
+      "fadeOnOverlap": true,
+      "fadeAlpha": 0.65
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mang_kardo",
+      "name": "Mang Kardo",
+      "sheetKey": "mangKardo",
+      "x": 1126,
+      "y": 398,
+      "size": 118,
+      "idleSpeed": 1.35,
+      "kind": "human"
+    },
+    {
+      "id": "bantay",
+      "name": "Bantay",
+      "sheetKey": "bantay",
+      "x": 422,
+      "y": 424,
+      "size": 84,
+      "idleSpeed": 1.6,
+      "kind": "dog"
+    }
+  ],
+  "exits": [
+    {
+      "rect": [
+        316,
+        372,
+        382,
+        396
+      ],
+      "to": "bedroom",
+      "tx": 783,
+      "ty": 660,
+      "dir": 3
+    },
+    {
+      "rect": [
+        1308,
+        405,
+        1344,
+        608
+      ],
+      "to": "balete",
+      "tx": 78,
+      "ty": 472,
+      "dir": 2
+    },
+    {
+      "rect": [
+        618,
+        372,
+        680,
+        396
+      ],
+      "to": "shop",
+      "tx": 672,
+      "ty": 594,
+      "dir": 3
+    }
+  ],
+  "lights": [
+    {
+      "x": 96,
+      "y": 425,
+      "r": 155,
+      "color": "rgba(255, 198, 96, 0.24)",
+      "flicker": 0.05
+    },
+    {
+      "x": 1248,
+      "y": 425,
+      "r": 155,
+      "color": "rgba(255, 198, 96, 0.24)",
+      "flicker": 0.05
+    },
+    {
+      "x": 665,
+      "y": 315,
+      "r": 185,
+      "color": "rgba(255, 195, 100, 0.26)",
+      "flicker": 0.03
+    },
+    {
+      "x": 1178,
+      "y": 290,
+      "r": 145,
+      "color": "rgba(255, 205, 110, 0.24)",
+      "flicker": 0.06
+    }
+  ],
+  "puddles": [
+    {
+      "x": 245,
+      "y": 566,
+      "w": 68,
+      "h": 18
+    },
+    {
+      "x": 778,
+      "y": 474,
+      "w": 84,
+      "h": 20
+    },
+    {
+      "x": 1055,
+      "y": 590,
+      "w": 74,
+      "h": 18
+    }
+  ],
+  "companionAnchor": {
+    "x": 745,
+    "y": 458
+  },
+  "hotspots": [
+    {
+      "id": "house_door",
+      "label": "Pumasok sa Silid-Tulugan",
+      "type": "exit",
+      "x": 348,
+      "y": 378,
+      "ax": 348,
+      "ay": 398,
+      "r": 65,
+      "to": "bedroom",
+      "tx": 783,
+      "ty": 660,
+      "dir": 3
+    },
+    {
+      "id": "bantay_dog",
+      "label": "Himashimasin: Bantay",
+      "type": "talk",
+      "x": 422,
+      "y": 424,
+      "ax": 422,
+      "ay": 462,
+      "r": 80,
+      "npcId": "bantay",
+      "speaker": "Bantay",
+      "wx": 422,
+      "wy": 365,
+      "pitch": 620,
+      "dialogueId": "bantay"
+    },
+    {
+      "id": "tindang_luz_door",
+      "label": "Pumasok: Tindang Luz (Merienda)",
+      "type": "exit",
+      "x": 648,
+      "y": 382,
+      "ax": 648,
+      "ay": 416,
+      "r": 78,
+      "to": "shop",
+      "tx": 672,
+      "ty": 594,
+      "dir": 3
+    },
+    {
+      "id": "mang_kardo",
+      "label": "Usap: Mang Kardo",
+      "type": "talk",
+      "x": 1126,
+      "y": 390,
+      "ax": 1126,
+      "ay": 442,
+      "r": 100,
+      "npcId": "mang_kardo",
+      "speaker": "Mang Kardo",
+      "wx": 1126,
+      "wy": 292,
+      "pitch": 310,
+      "dialogueId": "mang_kardo"
+    },
+    {
+      "id": "companion",
+      "label": "Usap",
+      "type": "talk",
+      "x": 745,
+      "y": 452,
+      "ax": 745,
+      "ay": 498,
+      "r": 85,
+      "isCompanion": true,
+      "wx": 745,
+      "wy": 360,
+      "dialogueId": "companion"
+    },
+    {
+      "id": "stairs_overlook",
+      "label": "Suriin: Hagdanan sa Itaas",
+      "type": "talk",
+      "x": 876,
+      "y": 128,
+      "ax": 876,
+      "ay": 145,
+      "r": 72,
+      "wx": 876,
+      "wy": 110,
+      "dialogueId": "stairs_overlook"
+    },
+    {
+      "id": "east_gate",
+      "label": "Patungong Balete →",
+      "type": "exit",
+      "x": 1320,
+      "y": 505,
+      "ax": 1310,
+      "ay": 505,
+      "r": 80,
+      "to": "balete",
+      "tx": 78,
+      "ty": 472,
+      "dir": 2
+    }
+  ],
+  "coins": [
+    {
+      "id": "coin_dusk_1",
+      "x": 168,
+      "y": 462,
+      "val": 5
+    },
+    {
+      "id": "coin_dusk_2",
+      "x": 876,
+      "y": 152,
+      "val": 5
+    }
+  ]
+}

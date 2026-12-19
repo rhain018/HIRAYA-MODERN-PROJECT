@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#102424" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HIRAYA" />
+  <title>HIRAYA — Kabanata 1 &amp; 2</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="dist/styles.css" />
+  <link rel="stylesheet" href="dist/bedroom-ui.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- CINEMA LETTERBOX BARS -->
+  <div class="cinema-bar top"></div>
+  <div class="cinema-bar bot"></div>
+
+  <!-- LOKI STUDIO SPLASH -->
+  <div id="splashScreen" onclick="window.__skipIntro && window.__skipIntro()">
+    <div class="loki-mark">
+      LOKI
+      <div class="loki-ink">LOKI</div>
+    </div>
+    <div class="loki-sub">MARINIE CITY · HIRAYA STUDIO</div>
+    <div class="loki-tap-hint">I-tap kahit saan para magpatuloy</div>
+    <div id="jsBlockedNotice">
+      <b>Paalala:</b> Kung hindi gumagana ang Skip o hindi naglo-load, naka-block ang JavaScript sa file viewer mo. Buksan ito sa <b>Chrome</b>, <b>Safari</b>, o i-host sa <b>Tiiny.host / GitHub Pages</b>.
+    </div>
+    <button id="skipSplashBtn" type="button" onclick="event.stopPropagation(); window.__skipIntro && window.__skipIntro();">Skip ▸</button>
+  </div>
+
+  <!-- TITLE SCREEN (Laika x HIRAYA Animated Menu) -->
+  <div id="titleScreen">
+    <button id="titleBgmBtn" type="button" title="Studio Ghibli Instrumental BGM">♪ Ghibli BGM: ON</button>
+    <nav id="titleMenu" aria-label="Main Menu">
+      <button class="laika-btn primary" id="btnPlay" type="button">MAGLARO</button>
+      <button class="laika-btn" id="btnContinue" type="button">ITULOY</button>
+      <button class="laika-btn" id="btnSettings" type="button">MGA SETTING</button>
+      <button class="laika-btn" id="btnAbout" type="button">PASASALAMAT</button>
+      <button class="laika-btn" id="btnWorld" type="button">MUNDO NG HIRAYA</button>
+      <button class="laika-btn" id="btnExit" type="button">LUMABAS</button>
+    </nav>
+  </div>
+
+  <!-- CHARACTER SELECT -->
+  <div id="charSelect">
+    <div class="cs-panel">
+      <div class="cs-preview">
+        <canvas id="csSpriteCanvas" width="128" height="128"></canvas>
+      </div>
+      <div class="cs-right">
+        <div>
+          <h2 class="cs-heading" id="csName">Lakan</h2>
+          <div class="cs-role" id="csRole">Tagapag-ayos at Tagapagbantay ng Silangan</div>
+          <p class="cs-desc" id="csDesc"></p>
+        </div>
+        <div class="cs-roster">
+          <button class="roster-card selected" data-hero="lakan" type="button">
+            <img id="rosterImgLakan" src="dist/assets/animation/lakan-portrait.png" alt="Lakan" />
+            <div>
+              <div style="font-weight:800;font-size:14px;">Lakan</div>
+              <div style="font-size:11px;color:#b8d7d0;">Tungkod · Kislap</div>
+            </div>
+          </button>
+          <button class="roster-card" data-hero="tala" type="button">
+            <img id="rosterImgTala" src="dist/assets/animation/tala-portrait.png" alt="Tala" />
+            <div>
+              <div style="font-weight:800;font-size:14px;">Tala</div>
+              <div style="font-size:11px;color:#f5d27a;">Parol · Kislap</div>
+            </div>
+          </button>
+        </div>
+        <div class="cs-actions">
+          <button class="menu-btn" id="csBackBtn" type="button">Bumalik</button>
+          <button class="menu-btn" id="csStartBtn" type="button">Maglaro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER INTRO -->
+  <div id="chapterFade">
+    <div class="chap-kicker" id="chapKicker">HIRAYA · KABANATA 1</div>
+    <h2 class="chap-title" id="chapTitle">Sa Kabila ng Balete</h2>
+    <div class="chap-line"></div>
+  </div>
+
+  <!-- CHAPTER FINALE CARD (Ch.1 & Ch.2) -->
+  <div id="finaleCard">
+    <div class="finale-kicker" id="finaleKicker">WAKAS NG KABANATA 1</div>
+    <h2 class="finale-title" id="finaleTitle">Sa Kabila ng Balete</h2>
+    <div class="chap-line"></div>
+    <p class="finale-sub" id="finaleSub">
+      Nagtagpo ang liwanag ng Hangin, Liwanag, at Alaala sa sinaunang Balete. <b>Bukas na ang lagusan patungong Kabanata 2!</b>
+    </p>
+    <div class="finale-actions">
+      <button class="menu-btn" id="finaleCh2Btn" type="button">Pumasok sa Kabanata 2 ▸</button>
+      <button class="menu-btn" id="finaleExploreBtn" type="button">Magpatuloy sa Paglibot</button>
+      <button class="menu-btn" id="finaleTitleBtn" type="button">Bumalik sa Title</button>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY HUD -->
+  <div id="hud">
+    <div class="hud-top-left">
+      <div class="status-card">
+        <div class="avatar-frame"><img id="hudAvatar" src="dist/assets/animation/lakan-portrait.png" alt="Hero" /></div>
+        <div class="status-info">
+          <div class="status-head">
+            <span id="hudName">Lakan</span>
+            <span class="barya-badge" id="baryaBadge">₱10</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">HP</span>
+            <div class="bar-track"><div class="bar-fill hp" id="hpFill" style="width:90%"></div></div>
+            <span class="bar-num" id="hpText">90/100</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">MP</span>
+            <div class="bar-track"><div class="bar-fill mp" id="mpFill" style="width:80%"></div></div>
+            <span class="bar-num" id="mpText">40/50</span>
+          </div>
+        </div>
+      </div>
+      <div class="quest-pill">
+        <strong>Misyon</strong>
+        <span id="questText">Suriin ang mesa sa silid para sa Kuwaderno ng Baybayin.</span>
+      </div>
+      <div id="bagRow"></div>
+      <div id="buffRow"></div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="zone-badge" id="zoneBadge">Silid-Tulugan</div>
+      <button class="hud-icon-btn" id="btnSoundToggle" type="button" title="Tunog">🔊</button>
+      <button class="hud-icon-btn" id="btnFsToggle" type="button" title="Fullscreen">⛶</button>
+      <button class="hud-icon-btn" id="btnPauseMenu" type="button">Menu</button>
+    </div>
+
+    <div id="interactPrompt"><span class="keycap">E</span><span id="promptLabel">Suriin</span></div>
+
+    <div id="touchControls">
+      <div id="joystickZone"><div id="joystickKnob"></div></div>
+      <div class="action-pad">
+        <button class="act-btn attack" id="btnAttack" type="button">⚔<br/>Atake</button>
+        <button class="act-btn kislap" id="btnKislap" type="button">✦<br/>Kislap</button>
+        <button class="act-btn" id="btnInteract" type="button">Usap<br/>Suriin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTRAIT SPEECH BUBBLE WITH TYPEWRITER -->
+  <div id="speechBubble">
+    <div class="sb-inner">
+      <div class="sb-portrait-box"><img id="sbPortrait" src="dist/assets/animation/lakan-portrait.png" alt="Speaker" /></div>
+      <div class="sb-content">
+        <div class="sb-name" id="sbName">Tala</div>
+        <div class="sb-text" id="sbText"></div>
+        <div class="sb-hint">Tap / E para magpatuloy ▾</div>
+      </div>
+    </div>
+    <div class="sb-tail"></div>
+  </div>
+
+  <!-- BEDROOM FURNITURE INSPECTION CARD -->
+  <div id="roomInspect" role="dialog" aria-modal="true">
+    <div class="ri-portrait"><img id="riPortrait" src="dist/assets/animation/lakan-portrait.png" alt="Hero portrait" /></div>
+    <div class="ri-body">
+      <div class="ri-title" id="riTitle">Bintanang Capiz</div>
+      <div class="ri-text" id="riText"></div>
+    </div>
+    <button id="riCloseBtn" type="button">Isara</button>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- NON-BLOCKING PORTRAIT HINT -->
+  <div id="rotateBanner" class="enabled">
+    <span>📱 I-ikot sa landscape para mas malinaw ang laro.</span>
+    <button id="dismissRotateBtn" type="button">OK</button>
+  </div>
+
+  <div id="errBar"></div>
+</div>
+
+<!-- MODULAR RUNTIME SCRIPTS -->
+<script src="dist/mobile-viewport.js"></script>
+<script src="dist/studio-splash.js"></script>
+<script src="dist/audio.js"></script>
+<script src="dist/dusk-data.js"></script>
+<script src="dist/navigation.js"></script>
+<script src="dist/dusk-navigation.js"></script>
+<script src="dist/dusk.js"></script>
+<script src="dist/hd2d.js"></script>
+<script src="dist/renderer.js"></script>
+<script src="dist/game.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

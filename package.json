@@ -1,0 +1,12 @@
+{
+  "name": "hiraya-game",
+  "version": "6.0.0",
+  "description": "HIRAYA \u2014 Kabanata 1 & 2 (Playable Tindang Luz Interior + Merienda Shop + Light Action Combat + Dialogue Portraits + Mobile PWA)",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/check-all.cjs",
+    "check:viewport": "node scripts/check-viewport.cjs",
+    "check:bedroom": "node scripts/check-bedroom.cjs",
+    "check:dusk": "node scripts/check-dusk.cjs"
+  }
+}

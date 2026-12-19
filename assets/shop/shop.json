@@ -1,0 +1,179 @@
+{
+  "id": "shop",
+  "name": "Tindang Luz",
+  "mapImage": "dist/assets/shop/tindang-luz-interior.jpg",
+  "width": 1344,
+  "height": 756,
+  "surface": "wood",
+  "spawn": {
+    "x": 672,
+    "y": 594,
+    "dir": 3
+  },
+  "walk": [
+    [
+      282,
+      444,
+      1006,
+      618
+    ],
+    [
+      870,
+      366,
+      946,
+      456
+    ],
+    [
+      612,
+      610,
+      736,
+      668
+    ]
+  ],
+  "block": [
+    [
+      296,
+      418,
+      366,
+      474
+    ],
+    [
+      946,
+      350,
+      1060,
+      472
+    ],
+    [
+      936,
+      548,
+      1060,
+      635
+    ]
+  ],
+  "occluders": [
+    {
+      "id": "shop_counter",
+      "key": "occ_shop_counter",
+      "x": 266,
+      "y": 336,
+      "w": 602,
+      "h": 102,
+      "sortY": 436,
+      "fadeOnOverlap": false
+    },
+    {
+      "id": "shop_bottom",
+      "key": "occ_shop_bottom",
+      "x": 210,
+      "y": 622,
+      "w": 924,
+      "h": 64,
+      "sortY": 676,
+      "fadeOnOverlap": false
+    }
+  ],
+  "npcs": [
+    {
+      "id": "aling_luz",
+      "name": "Aling Luz",
+      "sheetKey": "alingLuz",
+      "x": 608,
+      "y": 402,
+      "size": 118,
+      "idleSpeed": 1.15,
+      "kind": "human"
+    }
+  ],
+  "exits": [
+    {
+      "rect": [
+        612,
+        636,
+        736,
+        678
+      ],
+      "to": "dapithapon",
+      "tx": 648,
+      "ty": 438,
+      "dir": 0
+    }
+  ],
+  "lights": [
+    {
+      "x": 470,
+      "y": 240,
+      "r": 210,
+      "color": "rgba(255, 206, 110, 0.25)",
+      "flicker": 0.03
+    },
+    {
+      "x": 790,
+      "y": 240,
+      "r": 195,
+      "color": "rgba(255, 208, 118, 0.22)",
+      "flicker": 0.04
+    }
+  ],
+  "coins": [
+    {
+      "id": "coin_shop_1",
+      "x": 906,
+      "y": 414,
+      "val": 5
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "luz_counter",
+      "label": "Bili ng Merienda / Usap: Aling Luz",
+      "type": "talk",
+      "x": 608,
+      "y": 408,
+      "ax": 608,
+      "ay": 468,
+      "r": 115,
+      "npcId": "aling_luz",
+      "speaker": "Aling Luz",
+      "wx": 608,
+      "wy": 310,
+      "pitch": 440,
+      "dialogueId": "shop_aling_luz"
+    },
+    {
+      "id": "shop_halohalo",
+      "label": "Suriin: Halo-Halo Corner",
+      "type": "inspect",
+      "x": 815,
+      "y": 395,
+      "ax": 815,
+      "ay": 468,
+      "r": 95,
+      "text": "Lumang pangkaskas ng yelo at mga garapon ng minatamis na saging, kaong, at ube! Nakakapagpalakas ng Kislap ang Espesyal na Halo-Halo ni Aling Luz."
+    },
+    {
+      "id": "shop_chiller",
+      "label": "Suriin: Malamig na Chiller",
+      "type": "inspect",
+      "x": 906,
+      "y": 335,
+      "ax": 906,
+      "ay": 398,
+      "r": 90,
+      "text": "Punong-puno ng malamig na soda at buko juice. Ramdam ang lamig kahit nasa labas ka pa ng salamin."
+    },
+    {
+      "id": "shop_exit",
+      "label": "Lumabas sa Dapithapon",
+      "type": "exit",
+      "x": 672,
+      "y": 644,
+      "ax": 672,
+      "ay": 632,
+      "r": 78,
+      "to": "dapithapon",
+      "tx": 648,
+      "ty": 438,
+      "dir": 0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/* HIRAYA — Bedroom Furniture Inspection Card (#roomInspect) */
+#roomInspect {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 45;
+  width: min(560px, 92vw);
+  display: none;
+  background: linear-gradient(180deg, #faf0d7, #f0dfc0);
+  color: #1f172b;
+  border: 3px solid #241935;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.68), inset 0 0 0 2px rgba(212,166,74,0.55);
+  padding: 12px 14px;
+  gap: 12px;
+  align-items: center;
+  pointer-events: auto;
+}
+#roomInspect.show { display: flex; }
+.ri-portrait {
+  width: 68px;
+  height: 68px;
+  border-radius: 6px;
+  border: 2px solid #4c3721;
+  background: radial-gradient(circle at 50% 35%, #465d72, #1e2836);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.ri-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.ri-body { flex: 1; min-width: 0; }
+.ri-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #824413;
+  margin-bottom: 4px;
+}
+.ri-text { font-size: 14px; line-height: 1.42; font-weight: 600; }
+#riCloseBtn {
+  align-self: flex-start;
+  background: #241935;
+  color: #f8efd9;
+  border: 1.5px solid #d4a64a;
+  border-radius: 4px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}

@@ -1,0 +1,274 @@
+{
+  "id": "balete",
+  "name": "Sa Kabila ng Balete",
+  "mapImage": "dist/assets/balete/balete-map.jpg",
+  "width": 1344,
+  "height": 756,
+  "surface": "dirt",
+  "spawn": {
+    "x": 78,
+    "y": 472,
+    "dir": 2
+  },
+  "walk": [
+    [
+      0,
+      426,
+      250,
+      514
+    ],
+    [
+      138,
+      294,
+      306,
+      456
+    ],
+    [
+      176,
+      454,
+      962,
+      558
+    ],
+    [
+      456,
+      546,
+      668,
+      728
+    ],
+    [
+      860,
+      428,
+      985,
+      518
+    ],
+    [
+      952,
+      414,
+      1246,
+      474
+    ],
+    [
+      1234,
+      412,
+      1336,
+      488
+    ]
+  ],
+  "block": [
+    [
+      420,
+      436,
+      756,
+      476
+    ]
+  ],
+  "occluders": [
+    {
+      "id": "balete_canopy",
+      "key": "occ_balete_canopy",
+      "x": 290,
+      "y": 20,
+      "w": 640,
+      "h": 375,
+      "sortY": 486,
+      "fadeOnOverlap": true,
+      "fadeAlpha": 0.66
+    },
+    {
+      "id": "balete_fence",
+      "key": "occ_balete_fence",
+      "x": 110,
+      "y": 535,
+      "w": 825,
+      "h": 73,
+      "sortY": 572,
+      "fadeOnOverlap": false
+    },
+    {
+      "id": "balete_bridge",
+      "key": "occ_balete_bridge",
+      "x": 955,
+      "y": 456,
+      "w": 285,
+      "h": 48,
+      "sortY": 480,
+      "fadeOnOverlap": false
+    }
+  ],
+  "npcs": [],
+  "exits": [
+    {
+      "rect": [
+        0,
+        420,
+        32,
+        518
+      ],
+      "to": "dapithapon",
+      "tx": 1248,
+      "ty": 505,
+      "dir": 1
+    }
+  ],
+  "lights": [
+    {
+      "x": 210,
+      "y": 255,
+      "r": 165,
+      "color": "rgba(255, 224, 130, 0.22)",
+      "flicker": 0.05
+    },
+    {
+      "x": 615,
+      "y": 315,
+      "r": 190,
+      "color": "rgba(180, 232, 170, 0.14)",
+      "flicker": 0.04
+    }
+  ],
+  "stones": [
+    {
+      "idx": 0,
+      "roman": "I",
+      "name": "Bato ng Hangin",
+      "x": 142,
+      "y": 268,
+      "ax": 168,
+      "ay": 344
+    },
+    {
+      "idx": 1,
+      "roman": "II",
+      "name": "Bato ng Liwanag",
+      "x": 210,
+      "y": 225,
+      "ax": 218,
+      "ay": 326
+    },
+    {
+      "idx": 2,
+      "roman": "III",
+      "name": "Bato ng Alaala",
+      "x": 298,
+      "y": 268,
+      "ax": 276,
+      "ay": 344
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "west_exit",
+      "label": "← Balik sa Dapithapon",
+      "type": "exit",
+      "x": 16,
+      "y": 470,
+      "ax": 20,
+      "ay": 470,
+      "r": 72,
+      "to": "dapithapon",
+      "tx": 1248,
+      "ty": 505,
+      "dir": 1
+    },
+    {
+      "id": "stone_0",
+      "label": "Batong Baybayin I (Hangin)",
+      "type": "talk",
+      "x": 142,
+      "y": 295,
+      "ax": 168,
+      "ay": 344,
+      "r": 85,
+      "speaker": "Bato ng Hangin (I)",
+      "wx": 142,
+      "wy": 210,
+      "pitch": 460,
+      "dialogueId": "stone_0"
+    },
+    {
+      "id": "stone_1",
+      "label": "Batong Baybayin II (Liwanag)",
+      "type": "talk",
+      "x": 210,
+      "y": 265,
+      "ax": 218,
+      "ay": 326,
+      "r": 85,
+      "speaker": "Bato ng Liwanag (II)",
+      "wx": 210,
+      "wy": 175,
+      "pitch": 500,
+      "dialogueId": "stone_1"
+    },
+    {
+      "id": "stone_2",
+      "label": "Batong Baybayin III (Alaala)",
+      "type": "talk",
+      "x": 298,
+      "y": 295,
+      "ax": 276,
+      "ay": 344,
+      "r": 85,
+      "speaker": "Bato ng Alaala (III)",
+      "wx": 298,
+      "wy": 210,
+      "pitch": 540,
+      "dialogueId": "stone_2"
+    },
+    {
+      "id": "balete_tree",
+      "label": "Suriin: Puno ng Balete",
+      "type": "talk",
+      "x": 610,
+      "y": 440,
+      "ax": 610,
+      "ay": 504,
+      "r": 105,
+      "speaker": "Sinaunang Balete",
+      "wx": 610,
+      "wy": 340,
+      "pitch": 260,
+      "dialogueId": "balete_tree"
+    },
+    {
+      "id": "rails",
+      "label": "Suriin: Lumang Riles",
+      "type": "talk",
+      "x": 562,
+      "y": 660,
+      "ax": 562,
+      "ay": 650,
+      "r": 90,
+      "wx": 562,
+      "wy": 575,
+      "dialogueId": "rails"
+    },
+    {
+      "id": "bridge",
+      "label": "Suriin: Tulay sa Sapa",
+      "type": "talk",
+      "x": 1095,
+      "y": 444,
+      "ax": 1095,
+      "ay": 444,
+      "r": 90,
+      "wx": 1095,
+      "wy": 360,
+      "dialogueId": "bridge"
+    }
+  ],
+  "coins": [
+    {
+      "id": "coin_bal_1",
+      "x": 562,
+      "y": 636,
+      "val": 5
+    },
+    {
+      "id": "coin_bal_2",
+      "x": 1272,
+      "y": 448,
+      "val": 5
+    }
+  ]
+}

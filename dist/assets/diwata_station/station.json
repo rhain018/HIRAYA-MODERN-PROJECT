@@ -1,0 +1,215 @@
+{
+  "id": "diwata_station",
+  "name": "Lubog na Riles ng Diwata",
+  "mapImage": "dist/assets/diwata_station/station-map.jpg",
+  "width": 1344,
+  "height": 756,
+  "surface": "stone",
+  "spawn": {
+    "x": 195,
+    "y": 412,
+    "dir": 2
+  },
+  "walk": [
+    [
+      98,
+      328,
+      1136,
+      492
+    ],
+    [
+      1116,
+      354,
+      1184,
+      466
+    ]
+  ],
+  "block": [
+    [
+      334,
+      300,
+      386,
+      344
+    ],
+    [
+      534,
+      300,
+      586,
+      344
+    ],
+    [
+      294,
+      454,
+      350,
+      492
+    ]
+  ],
+  "occluders": [
+    {
+      "id": "ch2_gantry",
+      "key": "occ_ch2_gantry",
+      "x": 285,
+      "y": 155,
+      "w": 405,
+      "h": 190,
+      "sortY": 346,
+      "fadeOnOverlap": true,
+      "fadeAlpha": 0.72
+    },
+    {
+      "id": "ch2_fg",
+      "key": "occ_ch2_fg",
+      "x": 0,
+      "y": 502,
+      "w": 1344,
+      "h": 254,
+      "sortY": 518,
+      "fadeOnOverlap": false
+    }
+  ],
+  "npcs": [],
+  "exits": [
+    {
+      "rect": [
+        96,
+        342,
+        146,
+        444
+      ],
+      "to": "balete",
+      "tx": 610,
+      "ty": 512,
+      "dir": 0
+    }
+  ],
+  "lights": [
+    {
+      "x": 119,
+      "y": 346,
+      "r": 210,
+      "color": "rgba(255, 224, 128, 0.30)",
+      "flicker": 0.05
+    },
+    {
+      "x": 408,
+      "y": 248,
+      "r": 110,
+      "color": "rgba(255, 214, 110, 0.22)",
+      "flicker": 0.04
+    },
+    {
+      "x": 506,
+      "y": 248,
+      "r": 110,
+      "color": "rgba(255, 214, 110, 0.22)",
+      "flicker": 0.04
+    },
+    {
+      "x": 656,
+      "y": 244,
+      "r": 110,
+      "color": "rgba(255, 214, 110, 0.22)",
+      "flicker": 0.04
+    },
+    {
+      "x": 1020,
+      "y": 236,
+      "r": 120,
+      "color": "rgba(255, 214, 110, 0.24)",
+      "flicker": 0.04
+    },
+    {
+      "x": 1214,
+      "y": 297,
+      "r": 190,
+      "color": "rgba(110, 238, 255, 0.26)",
+      "flicker": 0.05
+    }
+  ],
+  "coins": [
+    {
+      "id": "coin_ch2_1",
+      "x": 615,
+      "y": 362,
+      "val": 8
+    },
+    {
+      "id": "coin_ch2_2",
+      "x": 925,
+      "y": 462,
+      "val": 8
+    }
+  ],
+  "enemySpawns": [
+    {
+      "id": "wisp_1",
+      "x": 495,
+      "y": 412,
+      "minX": 390,
+      "maxX": 620,
+      "hp": 60
+    },
+    {
+      "id": "wisp_2",
+      "x": 745,
+      "y": 382,
+      "minX": 635,
+      "maxX": 875,
+      "hp": 60
+    },
+    {
+      "id": "wisp_3",
+      "x": 965,
+      "y": 436,
+      "minX": 860,
+      "maxX": 1075,
+      "hp": 75
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "station_portal",
+      "label": "← Balik sa Sa Kabila ng Balete",
+      "type": "exit",
+      "x": 119,
+      "y": 388,
+      "ax": 162,
+      "ay": 405,
+      "r": 84,
+      "to": "balete",
+      "tx": 610,
+      "ty": 512,
+      "dir": 0
+    },
+    {
+      "id": "rail_lever",
+      "label": "Hilahin: Lumang Rail Lever",
+      "type": "talk",
+      "x": 322,
+      "y": 456,
+      "ax": 322,
+      "ay": 432,
+      "r": 85,
+      "speaker": "Lumang Rail Lever",
+      "wx": 322,
+      "wy": 385,
+      "pitch": 340,
+      "dialogueId": "rail_lever"
+    },
+    {
+      "id": "diwata_altar",
+      "label": "Suriin: Altar ng Diwata",
+      "type": "talk",
+      "x": 1210,
+      "y": 365,
+      "ax": 1152,
+      "ay": 408,
+      "r": 125,
+      "speaker": "Diwata ng Balete",
+      "wx": 1185,
+      "wy": 270,
+      "pitch": 580,
+      "dialogueId": "diwata_altar"
+    }
+  ]
+}
