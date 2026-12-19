@@ -1,5 +1,5 @@
 /* HIRAYA v6 — Offline PWA Service Worker */
-const CACHE_NAME = 'hiraya-v6-cache-1';
+const CACHE_NAME = 'hiraya-v8-cache-1';
 const ASSETS = [
   "./",
   "./index.html",

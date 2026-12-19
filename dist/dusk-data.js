@@ -1,4 +1,4 @@
-/* HIRAYA v6 — Full Map Registry (Ch.1 + Tindang Luz Interior + Ch.2 Spirit Station) & Asset Manifest */
+/* HIRAYA v7 — Synchronized Map Registry (All 5 Maps) & Asset Manifest */
 (function () {
   "use strict";
   window.HIRAYA_MAPS = {
@@ -148,14 +148,14 @@
       },
       {
         "id": "bed",
-        "label": "Papag at Banig",
-        "type": "inspect",
+        "label": "Matulog / Magpahinga: Papag at Banig",
+        "type": "bed",
         "x": 1030,
         "y": 405,
         "ax": 965,
         "ay": 492,
         "r": 105,
-        "text": "Maayos nang nakatupi ang kumot sa ibabaw ng banig. Nakahanda na rin ang tsinelas—oras na para bumaba sa Dapithapon."
+        "text": "Papag at banig ninyong magkapatid na sina Lakan at Tala. Gusto mo bang matulog para laktawan ang araw at maibalik nang buo ang HP at MP?"
       },
       {
         "id": "desk",
@@ -189,7 +189,7 @@
         "ax": 560,
         "ay": 458,
         "r": 95,
-        "text": "Isang tahimik na sulok na may maliit na poon at rosaryo. Paalala ng lola na laging mag-ingat kapag lumalalim na ang dapithapon."
+        "text": "Tahimik na sulok na may maliit na poon at rosaryo. Paalala ni Lola na laging magbantayan kayong magkapatid kapag gumagabi na."
       },
       {
         "id": "shelf",

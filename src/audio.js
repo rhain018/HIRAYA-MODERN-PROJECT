@@ -5,6 +5,7 @@
   var enabled = true;
   var currentMode = "title"; // "title" | "play" | "off"
   var currentZone = "bedroom";
+  var currentTimePhase = "dusk";
   var masterGain = null;
   var reverbSend = null;
   var noiseGain = null;
@@ -337,7 +338,7 @@
     ambTimer = setInterval(function () {
       if (!enabled || document.hidden || currentMode !== "play") return;
       if (!ctx || ctx.state !== "running") return;
-      if (currentZone === "dapithapon" && Math.random() < 0.45) {
+      if ((currentZone === "dapithapon" || currentTimePhase === "night" || currentTimePhase === "midnight") && currentZone !== "bedroom" && currentZone !== "shop" && Math.random() < 0.52) {
         tone(3850, 0.045, "sine", 0.007, 4020);
         setTimeout(function () { tone(3850, 0.045, "sine", 0.006, 4000); }, 75);
       } else if ((currentZone === "balete" || currentZone === "diwata_station") && Math.random() < 0.42) {
@@ -465,6 +466,46 @@
       var root = stepNum === 0 ? 440 : stepNum === 1 ? 493.88 : 587.33;
       [root, root * 1.25, root * 1.5, root * 2].forEach(function (f, i) {
         setTimeout(function () { tone(f, 0.52, "triangle", 0.06); }, i * 90);
+      });
+    },
+    setTimePhase: function (phase) {
+      currentTimePhase = phase || "dusk";
+    },
+    sfxAttackCombo: function (comboStep, isTala) {
+      if (comboStep === 3) {
+        // Extended Wave Finisher swoosh + harmonic ring
+        tone(isTala ? 784 : 330, 0.22, "sawtooth", 0.055, isTala ? 1318 : 140);
+        setTimeout(function () { tone(isTala ? 1174.6 : 587.3, 0.28, "sine", 0.048, isTala ? 1568 : 880); }, 55);
+      } else if (comboStep === 2) {
+        tone(isTala ? 740 : 340, 0.14, "triangle", 0.056, isTala ? 1180 : 165);
+      } else {
+        tone(isTala ? 660 : 280, 0.12, "triangle", 0.052, isTala ? 1046 : 130);
+      }
+    },
+    sfxKislapCharge: function () {
+      tone(392, 0.16, "sine", 0.04, 784);
+    },
+    sfxKislapBurst: function (powered) {
+      tone(587.3, 0.34, "sine", 0.075, 1174.6);
+      setTimeout(function () { tone(880, 0.42, "triangle", 0.062, 1318.5); }, 55);
+      setTimeout(function () { tone(1318.5, 0.55, "sine", 0.052, powered ? 1760 : 1568); }, 115);
+      if (powered) {
+        setTimeout(function () { tone(1760, 0.6, "sine", 0.036); }, 175);
+      }
+    },
+    sfxLevelUp: function () {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) {
+        setTimeout(function () { tone(f, 0.45, "triangle", 0.058); }, i * 85);
+      });
+    },
+    sfxSleep: function () {
+      [523.25, 493.88, 440.00, 392.00, 329.63].forEach(function (f, i) {
+        setTimeout(function () { tone(f, 0.72, "sine", 0.04); }, i * 190);
+      });
+    },
+    sfxWake: function () {
+      [392.00, 493.88, 587.33, 783.99].forEach(function (f, i) {
+        setTimeout(function () { tone(f, 0.48, "triangle", 0.044); }, i * 110);
       });
     },
     sfxPortalFinale: function () {

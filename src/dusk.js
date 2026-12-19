@@ -1,21 +1,33 @@
-/* HIRAYA v6 — Dialogue Registry (Portraits, Tindang Luz Shop, Chapter 1 & Chapter 2) */
+/* HIRAYA v7 — Dialogue Registry (Canon Siblings: Kuya Lakan & Bunso Tala, Time-Aware NPCs, Shop & Ch.1-2) */
 (function () {
   "use strict";
+
+  function timeGreeting(phase) {
+    if (phase === "day") return "Magandang umaga";
+    if (phase === "dusk") return "Magandang hapon";
+    if (phase === "night") return "Magandang gabi";
+    return "Gising pa pala kayo kahit hatinggabi na";
+  }
+
   window.HirayaDialogue = {
     resolve: function (hotspot, state, heroMeta, callbacks) {
       var id = hotspot.dialogueId;
       var heroKey = state.hero === "lakan" ? "lakanPortrait" : "talaPortrait";
       var compKey = state.hero === "lakan" ? "talaPortrait" : "lakanPortrait";
+      var greet = timeGreeting(state.timePhase);
 
       if (id === "bantay") {
         if (callbacks && callbacks.onPetDog) callbacks.onPetDog();
+        var dogLine = state.timePhase === "midnight"
+          ? "Aw! (Kahit hatinggabi na, gising pa rin si Bantay para bantayan kayong magkapatid!)"
+          : "Aw! Aw! (Masayang kumakawag ang buntot ni Bantay sa inyong magkapatid habang nakatingin sa direksyon ng Balete!)";
         return {
           speaker: "Bantay",
           portraitKey: "bantayPortrait",
           pitch: 640,
           lines: [
-            "Aw! Aw! (Masayang kumakawag ang buntot ni Bantay habang nakatingin sa direksyon ng Balete!)",
-            "Mukhang ramdam ni Bantay ang kakaibang liwanag sa silangan—at may nakakalat pang mga kumikinang na barya sa kalsada!"
+            dogLine,
+            "Mukhang ramdam ni Bantay ang liwanag sa silangan—at may nakakalat pang mga kumikinang na barya sa kalsada!"
           ]
         };
       }
@@ -23,17 +35,17 @@
       if (id === "shop_aling_luz") {
         state.talkedLuz = true;
         var openShopCb = (callbacks && callbacks.openShop) ? callbacks.openShop : null;
-        if (!state.items.pandesal && !state.items.pandesalEaten && !state.freePandesalGiven) {
+        if (!state.freePandesalGiven) {
           state.freePandesalGiven = true;
-          if (callbacks && callbacks.grantItem) callbacks.grantItem("pandesal", "Libreng Mainit na Pandesal mula kay Aling Luz!");
+          if (callbacks && callbacks.grantItem) callbacks.grantItem("pandesal", "Libreng Mainit na Pandesal sa Bag mula kay Aling Luz!");
           return {
             speaker: "Aling Luz",
             portraitKey: "alingLuzPortrait",
             pitch: 440,
             onDone: openShopCb,
             lines: [
-              "Uy, tuloy ka dito sa loob ng Tindang Luz! Heto, libreng mainit na pandesal para may lakas ka sa paglalakbay!",
-              "Kung may nakolekta kang Barya, may bagong gawa akong Taho, Halo-Halo, at Kapeng Barako na nagpapalakas sa Kislap mo. Tingnan mo ang paninda ko!"
+              greet + ", " + (state.hero === "lakan" ? "Lakan! Kumusta ang kapatid mong si Tala?" : "Tala! Kasama mo ba si Kuya Lakan mo?") + " Heto, libreng mainit na pandesal—inilagay ko na sa Bag mo!",
+              "Kung may nakolekta kang Barya, may bagong gawa akong Taho, Halo-Halo, at Kapeng Barako para sa inyong magkapatid. Pili ka lang sa paninda ko!"
             ]
           };
         }
@@ -44,8 +56,8 @@
           onDone: openShopCb,
           lines: [
             state.ch2Cleared
-              ? "Naku, bayani na talaga kayo ng barangay! Pili ka lang ng paborito mong merienda!"
-              : "Magandang hapon! Ano ang bibilhin mo ngayon—Taho para sa bilis, Halo-Halo para sa lakas ng Kislap, o Kapeng Barako?"
+              ? greet + "! Bayani na kayong magkapatid sa buong Dapithapon! Pili ka lang ng paborito mong merienda!"
+              : greet + "! Lahat ng bibilhin mo ay diretsong mapupunta sa Bag mo—puwedeng kainin kahit nasa loob ka na ng Balete!"
           ]
         };
       }
@@ -58,19 +70,19 @@
             portraitKey: "mangKardoPortrait",
             pitch: 310,
             lines: [
-              "Aba'y tumino bigla ang signal ng lahat ng radyo ko nang magbukas ang lagusan ng Balete!",
-              "Mag-ingat ka sa loob ng Lubog na Riles—gamitin mo ang Kislap (✦) para mahilo ang mga Alipato bago mo hampasin!"
+              greet + "! Aba'y tumino bigla ang signal ng lahat ng radyo ko nang mabuksan ninyong magkapatid ang lagusan ng Balete!",
+              "Mag-ingat kayo sa Lubog na Riles—pindutin nang 3 beses ang Atake (⚔) para sa Extended Wave, at Kislap (✦) para mahilo ang mga Alipato!"
             ]
           };
         }
         if (!state.items.transistor) {
-          if (callbacks && callbacks.grantItem) callbacks.grantItem("transistor", "Sirang Transistor mula kay Mang Kardo!");
+          if (callbacks && callbacks.grantItem) callbacks.grantItem("transistor", "Sirang Transistor sa Bag mula kay Mang Kardo!");
           return {
             speaker: "Mang Kardo",
             portraitKey: "mangKardoPortrait",
             pitch: 310,
             lines: [
-              "Tsk, ayaw tumigil ng static nitong lumang radyo! Dalhin mo nga itong sirang transistor—kumikislap ang ilaw nito kapag malapit sa tamang batong Baybayin!",
+              greet + "! Ayaw tumigil ng static nitong lumang radyo! Dalhin ninyong magkapatid itong sirang transistor—nasa Bag mo na!",
               "Naaalala ko ang lumang tugma ng barangay: 'Una ang Hangin (I), sunod ang Liwanag (II), panghuli ang Alaala (III).'"
             ]
           };
@@ -80,7 +92,7 @@
           portraitKey: "mangKardoPortrait",
           pitch: 310,
           lines: [
-            "Gamitin mo ang transistor at Kislap sa Balete: Una ang Hangin (I), sunod ang Liwanag (II), panghuli ang Alaala (III)!"
+            "Gamitin mo ang transistor sa Bag mo at Kislap sa Balete: Una ang Hangin (I), sunod ang Liwanag (II), panghuli ang Alaala (III)!"
           ]
         };
       }
@@ -88,41 +100,58 @@
       if (id === "companion") {
         state.talkedCompanion = true;
         if (state.hero === "lakan") {
+          var lateWarn = (state.timePhase === "night" || state.timePhase === "midnight")
+            ? "Kuya Lakan, gabi na pala! Kung pagod ka na, puwede tayong bumalik sa kwarto at matulog sa papag para mag-umaga at bumalik ang lakas mo."
+            : "Kuya Lakan! Pasok ka muna sa Tindang Luz para magbaon sa Bag ng Taho o Halo-Halo, o kausapin si Mang Kardo!";
           return {
             speaker: "Tala",
             portraitKey: compKey,
             pitch: 540,
             lines: state.baleteOpened
-              ? ["Kuya Lakan! Bukas na ang lagusan sa Balete—puwede na tayong pumasok sa Lubog na Riles ng Diwata! Magbaon muna tayo ng Halo-Halo kay Aling Luz!"]
+              ? [
+                  "Kuya Lakan! Ang galing mo talaga—bukas na ang lagusan sa Balete patungong Lubog na Riles ng Diwata!",
+                  "Magbaon muna tayo ng merienda sa Bag kay Aling Luz bago tayo lumusob, Kuya!"
+                ]
               : [
-                  "Kuya Lakan! Pasok ka muna sa Tindang Luz sa likod ko para sa merienda, o kausapin mo si Mang Kardo!",
+                  lateWarn,
                   state.items.notebook
-                    ? "Buti dala mo ang Kuwaderno ng Baybayin! Mauna ka sa silangan sa Balete, susunod ako agad kapag nagbukas ang liwanag!"
-                    : "Baka nasa ibabaw pa ng mesa sa silid-tulugan ang lumang Kuwaderno ni Lola!"
+                    ? "Buti dala mo ang Kuwaderno ni Lola sa Bag! Mauna ka sa Balete, Kuya—susunod ako agad kapag nagbukas ang lagusan!"
+                    : "Baka nasa ibabaw pa ng mesa sa silid-tulugan natin ang lumang Kuwaderno ni Lola, Kuya!"
                 ]
           };
         }
+        var lakanLate = (state.timePhase === "night" || state.timePhase === "midnight")
+          ? "Tala, bunso—malalim na ang gabi! Siguraduhing may laman ang Bag mo, o umakyat muna sa kwarto at matulog sa papag para mag-umaga."
+          : "Tala, bunso! Kanina pa kumikislap 'yang parol mo—ramdam nito ang mga batong Baybayin sa silangan.";
         return {
           speaker: "Lakan",
           portraitKey: compKey,
           pitch: 360,
           lines: state.baleteOpened
-            ? ["Ang galing mo, Tala! Bukas na ang lagusan ng Balete patungong Kabanata 2—pabili muna tayo ng merienda sa Tindang Luz bago lumusob!"]
+            ? [
+                "Ang galing ng bunso ko! Bukas na ang lagusan ng Balete patungong Kabanata 2!",
+                "Huwag kang mag-alala, Tala—laging nasa likod mo si Kuya Lakan. Bili muna tayo kay Aling Luz bago pumasok!"
+              ]
             : [
-                "Tala! Kanina pa kumikislap 'yang parol mo—ramdam nito ang mga batong Baybayin sa silangan.",
+                lakanLate,
                 state.items.notebook
-                  ? "Dala mo na ang Kuwaderno! Subukan mo ang Kislap sa tamang ayos sa Balete—susunod ako kapag sumindi ang lagusan!"
-                  : "Silipin mo ang mesa sa kwarto para sa Kuwaderno ng Baybayin, o pumasok muna sa Tindang Luz!"
+                  ? "Dala mo na ang Kuwaderno sa Bag! Subukan mo ang Kislap sa tamang ayos sa Balete—susunod si Kuya agad kapag sumindi ang lagusan!"
+                  : "Silipin mo ang mesa sa kwarto natin para sa Kuwaderno ng Baybayin, bunso, o kausapin si Mang Kardo!"
               ]
         };
       }
 
       if (id === "stairs_overlook") {
+        var viewLine = state.timePhase === "midnight"
+          ? "Napakatahimik ng Dapithapon sa hatinggabi. Kumikinang lang ang mga alitaptap at ilaw-poste sa buong barangay."
+          : state.timePhase === "night"
+            ? "Buhay na ang mainit na dilaw na ilaw ng mga bahay sa gabi. Tanaw ang lumang riles sa silangan."
+            : "Tanaw mula sa itaas na eskinita ang mga bubong ng barangay at ang lumang riles patungong Balete.";
         return {
           speaker: heroMeta[state.hero].name,
           portraitKey: heroKey,
           pitch: heroMeta[state.hero].voicePitch,
-          lines: ["Tahimik ang itaas na eskinita ng Dapithapon. Tanaw mula rito ang mga bubong ng barangay at ang lumang riles sa silangan."]
+          lines: [viewLine]
         };
       }
 
@@ -178,7 +207,6 @@
           callbacks.startFinale();
           return null;
         }
-        // Portal is OPEN -> Enter Chapter 2 directly!
         if (callbacks && callbacks.enterChapter2) {
           callbacks.enterChapter2();
           return null;
@@ -200,7 +228,7 @@
             pitch: heroMeta[state.hero].voicePitch,
             lines: [
               "Klik! Umandar ang lumang riles at sumindi lahat ng nakasabit na parol sa ibabaw ng binahang estasyon!",
-              "Hina na ang dilim sa paligid ng Altar ng Diwata—alisin natin ang mga natitirang Alipato Wisp gamit ang Kislap (✦) at Atake (⚔)!"
+              "Alisin natin ang mga Alipato Wisp gamit ang Kislap (✦) at 3-Hit Extended Attack (⚔)!"
             ]
           };
         }
@@ -220,7 +248,7 @@
             portraitKey: "diwataPortrait",
             pitch: 580,
             lines: [
-              "Nasa inyo na ang basbas ng Agimat ng Hiraya, " + heroMeta[state.hero].name + ".",
+              "Nasa inyong magkapatid na ang basbas ng Agimat ng Hiraya, Lakan at Tala.",
               "Tahimik na muli ang Lubog na Riles. Maghanda para sa susunod pang kabanata ng inyong paglalakbay!"
             ]
           };
@@ -235,7 +263,7 @@
             pitch: 580,
             lines: [
               "Nakabalot pa ng usok ng Alipato ang kristal ng estasyon...",
-              "Bago ko mabuksan ang basbas, kailangan mo munang " + todo.join(" at ") + "!"
+              "Bago ko ibigay ang basbas sa inyong magkapatid, kailangan mo munang " + todo.join(" at ") + "!"
             ]
           };
         }

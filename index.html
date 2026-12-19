@@ -22,6 +22,12 @@
   <div class="cinema-bar top"></div>
   <div class="cinema-bar bot"></div>
 
+  <!-- ZONE ARRIVAL RIBBON -->
+  <div id="zoneBanner" aria-live="polite">
+    <div class="zb-sub" id="zbSub">HIRAYA</div>
+    <div class="zb-main" id="zbMain">Silid-Tulugan</div>
+  </div>
+
   <!-- LOKI STUDIO SPLASH -->
   <div id="splashScreen" onclick="window.__skipIntro && window.__skipIntro()">
     <div class="loki-mark">
@@ -39,6 +45,7 @@
   <!-- TITLE SCREEN (Laika x HIRAYA Animated Menu) -->
   <div id="titleScreen">
     <button id="titleBgmBtn" type="button" title="Studio Ghibli Instrumental BGM">♪ Ghibli BGM: ON</button>
+    <div class="title-ver-badge">HIRAYA v8 · KABANATA 1 &amp; 2</div>
     <nav id="titleMenu" aria-label="Main Menu">
       <button class="laika-btn primary" id="btnPlay" type="button">MAGLARO</button>
       <button class="laika-btn" id="btnContinue" type="button">ITULOY</button>
@@ -49,43 +56,50 @@
     </nav>
   </div>
 
-  <!-- CHARACTER SELECT -->
+  <!-- CHARACTER SELECT DOSSIER -->
   <div id="charSelect">
     <div class="cs-panel">
       <div class="cs-preview">
         <canvas id="csSpriteCanvas" width="128" height="128"></canvas>
+        <div class="cs-weapon-tag" id="csWeaponTag">🪵 Tungkod ng Silangan</div>
       </div>
       <div class="cs-right">
         <div>
           <h2 class="cs-heading" id="csName">Lakan</h2>
-          <div class="cs-role" id="csRole">Tagapag-ayos at Tagapagbantay ng Silangan</div>
+          <div class="cs-role" id="csRole">Kuya ni Tala · Tagapagbantay ng Silangan</div>
           <p class="cs-desc" id="csDesc"></p>
+          <div class="cs-stats-preview">
+            <div class="cs-stat-item"><span class="lbl">ATK</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarAtk" style="width:78%"></div></div></div>
+            <div class="cs-stat-item"><span class="lbl">KSL</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarKsl" style="width:58%"></div></div></div>
+            <div class="cs-stat-item"><span class="lbl">AGI</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarAgi" style="width:58%"></div></div></div>
+            <div class="cs-stat-item"><span class="lbl">DEF</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarDef" style="width:65%"></div></div></div>
+          </div>
         </div>
         <div class="cs-roster">
           <button class="roster-card selected" data-hero="lakan" type="button">
             <img id="rosterImgLakan" src="dist/assets/animation/lakan-portrait.png" alt="Lakan" />
             <div>
-              <div style="font-weight:800;font-size:14px;">Lakan</div>
-              <div style="font-size:11px;color:#b8d7d0;">Tungkod · Kislap</div>
+              <div style="font-weight:800;font-size:14px;">Lakan (Kuya)</div>
+              <div style="font-size:11px;color:#b8d7d0;">Matatag · Tungkod</div>
             </div>
           </button>
           <button class="roster-card" data-hero="tala" type="button">
             <img id="rosterImgTala" src="dist/assets/animation/tala-portrait.png" alt="Tala" />
             <div>
-              <div style="font-weight:800;font-size:14px;">Tala</div>
-              <div style="font-size:11px;color:#f5d27a;">Parol · Kislap</div>
+              <div style="font-weight:800;font-size:14px;">Tala (Bunso)</div>
+              <div style="font-size:11px;color:#f5d27a;">Maliksi · Parol</div>
             </div>
           </button>
         </div>
         <div class="cs-actions">
           <button class="menu-btn" id="csBackBtn" type="button">Bumalik</button>
-          <button class="menu-btn" id="csStartBtn" type="button">Maglaro</button>
+          <button class="menu-btn cta" id="csStartBtn" type="button">Maglaro ▸</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- CHAPTER INTRO -->
+  <!-- CHAPTER INTRO / SLEEP OVERLAY -->
   <div id="chapterFade">
     <div class="chap-kicker" id="chapKicker">HIRAYA · KABANATA 1</div>
     <h2 class="chap-title" id="chapTitle">Sa Kabila ng Balete</h2>
@@ -101,21 +115,24 @@
       Nagtagpo ang liwanag ng Hangin, Liwanag, at Alaala sa sinaunang Balete. <b>Bukas na ang lagusan patungong Kabanata 2!</b>
     </p>
     <div class="finale-actions">
-      <button class="menu-btn" id="finaleCh2Btn" type="button">Pumasok sa Kabanata 2 ▸</button>
+      <button class="menu-btn cta" id="finaleCh2Btn" type="button">Pumasok sa Kabanata 2 ▸</button>
       <button class="menu-btn" id="finaleExploreBtn" type="button">Magpatuloy sa Paglibot</button>
       <button class="menu-btn" id="finaleTitleBtn" type="button">Bumalik sa Title</button>
     </div>
   </div>
 
-  <!-- GAMEPLAY HUD -->
+  <!-- UPGRADED GAMEPLAY HUD -->
   <div id="hud">
     <div class="hud-top-left">
-      <div class="status-card">
-        <div class="avatar-frame"><img id="hudAvatar" src="dist/assets/animation/lakan-portrait.png" alt="Hero" /></div>
+      <div class="status-card" id="statusCardBtn" title="Buksan ang Profile at Stats (P)">
+        <div class="avatar-frame">
+          <img id="hudAvatar" src="dist/assets/animation/lakan-portrait.png" alt="Hero" />
+          <span class="hud-lv-crest" id="hudLv">Lv.1</span>
+        </div>
         <div class="status-info">
           <div class="status-head">
             <span id="hudName">Lakan</span>
-            <span class="barya-badge" id="baryaBadge">₱10</span>
+            <span class="barya-badge" id="baryaBadge">₱15</span>
           </div>
           <div class="bar-row">
             <span class="bar-lbl">HP</span>
@@ -127,21 +144,37 @@
             <div class="bar-track"><div class="bar-fill mp" id="mpFill" style="width:80%"></div></div>
             <span class="bar-num" id="mpText">40/50</span>
           </div>
+          <div class="xp-mini-track"><div class="xp-mini-fill" id="xpMiniFill" style="width:0%"></div></div>
         </div>
       </div>
-      <div class="quest-pill">
-        <strong>Misyon</strong>
+
+      <div class="quest-pill" id="questPill" title="I-tap para itago/ipakita ang misyon">
+        <div class="quest-head">
+          <strong>✦ Misyon</strong>
+          <span class="quest-toggle-arrow" id="questToggleArrow">▾</span>
+        </div>
         <span id="questText">Suriin ang mesa sa silid para sa Kuwaderno ng Baybayin.</span>
       </div>
-      <div id="bagRow"></div>
+
+      <div id="quickBelt"></div>
       <div id="buffRow"></div>
     </div>
 
     <div class="hud-top-right">
-      <div class="zone-badge" id="zoneBadge">Silid-Tulugan</div>
-      <button class="hud-icon-btn" id="btnSoundToggle" type="button" title="Tunog">🔊</button>
-      <button class="hud-icon-btn" id="btnFsToggle" type="button" title="Fullscreen">⛶</button>
-      <button class="hud-icon-btn" id="btnPauseMenu" type="button">Menu</button>
+      <div class="hud-location-strip">
+        <div class="zone-badge" id="zoneBadge">Silid-Tulugan</div>
+        <button class="time-badge" id="timeBadge" type="button" title="Oras at Araw">
+          <span id="timeBadgeText">🌅 Araw 1 · Dapithapon</span>
+          <div class="time-prog-track"><div class="time-prog-fill" id="timeProgFill"></div></div>
+        </button>
+      </div>
+      <div class="hud-dock">
+        <button class="hud-icon-btn" id="btnBag" type="button" title="Bag (B)">🎒 Bag (1)</button>
+        <button class="hud-icon-btn" id="btnProfile" type="button" title="Profile &amp; Stats (P)">👤</button>
+        <button class="hud-icon-btn" id="btnSoundToggle" type="button" title="Tunog">🔊</button>
+        <button class="hud-icon-btn" id="btnFsToggle" type="button" title="Fullscreen">⛶</button>
+        <button class="hud-icon-btn" id="btnPauseMenu" type="button">Menu</button>
+      </div>
     </div>
 
     <div id="interactPrompt"><span class="keycap">E</span><span id="promptLabel">Suriin</span></div>
@@ -149,21 +182,24 @@
     <div id="touchControls">
       <div id="joystickZone"><div id="joystickKnob"></div></div>
       <div class="action-pad">
-        <button class="act-btn attack" id="btnAttack" type="button">⚔<br/>Atake</button>
+        <button class="act-btn interact" id="btnInteract" type="button"><span id="btnIntIcon">🔍</span><span id="btnIntLbl">Suriin</span></button>
         <button class="act-btn kislap" id="btnKislap" type="button">✦<br/>Kislap</button>
-        <button class="act-btn" id="btnInteract" type="button">Usap<br/>Suriin</button>
+        <button class="act-btn attack" id="btnAttack" type="button">
+          <span>⚔ Atake</span>
+          <span class="combo-pips"><i class="combo-pip" id="cp1"></i><i class="combo-pip" id="cp2"></i><i class="combo-pip" id="cp3"></i></span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- PORTRAIT SPEECH BUBBLE WITH TYPEWRITER -->
+  <!-- PORTRAIT SPEECH BUBBLE WITH BRASS NAMEPLATE & TYPEWRITER -->
   <div id="speechBubble">
+    <div class="sb-nameplate" id="sbName">Tala</div>
     <div class="sb-inner">
       <div class="sb-portrait-box"><img id="sbPortrait" src="dist/assets/animation/lakan-portrait.png" alt="Speaker" /></div>
       <div class="sb-content">
-        <div class="sb-name" id="sbName">Tala</div>
         <div class="sb-text" id="sbText"></div>
-        <div class="sb-hint">Tap / E para magpatuloy ▾</div>
+        <div class="sb-hint">Tap / E para magpatuloy <span class="sb-hint-arrow">▾</span></div>
       </div>
     </div>
     <div class="sb-tail"></div>
@@ -176,7 +212,7 @@
       <div class="ri-title" id="riTitle">Bintanang Capiz</div>
       <div class="ri-text" id="riText"></div>
     </div>
-    <button id="riCloseBtn" type="button">Isara</button>
+    <button id="riCloseBtn" type="button">✕ Isara</button>
   </div>
 
   <!-- MODAL -->

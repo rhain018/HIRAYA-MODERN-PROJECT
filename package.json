@@ -1,7 +1,7 @@
 {
   "name": "hiraya-game",
-  "version": "6.0.0",
-  "description": "HIRAYA \u2014 Kabanata 1 & 2 (Playable Tindang Luz Interior + Merienda Shop + Light Action Combat + Dialogue Portraits + Mobile PWA)",
+  "version": "8.0.0",
+  "description": "HIRAYA v8 \u2014 Handcrafted Capiz & Brass RPG UI Overhaul, Ergonomic Thumb-Arc Controls, Quick Merienda Belt, Bag/Profile/Stats & Full Ch.1-2",
   "scripts": {
     "build": "node scripts/build.cjs",
     "check": "node scripts/check-all.cjs",

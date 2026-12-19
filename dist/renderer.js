@@ -372,25 +372,6 @@
           drawHeroSprite(hm.sheetKey, state.player.dir, heroCol, state.player.x, state.player.y + breathY, 120, sxHero, syHero);
           ctx.restore();
 
-          // Hero Attack Swing Arc VFX (Staff for Lakan, Golden Star Sweep for Tala)
-          if (state.player.attackT > 0) {
-            var prog = 1 - (state.player.attackT / 0.24);
-            var dirAng = state.player.dir === 0 ? Math.PI * 0.5 : state.player.dir === 1 ? Math.PI : state.player.dir === 2 ? 0 : -Math.PI * 0.5;
-            var isTala = state.hero === "tala";
-            var powered = state.buffs && state.buffs.powerT > 0;
-            ctx.save();
-            ctx.globalCompositeOperation = "lighter";
-            ctx.strokeStyle = isTala
-              ? ("rgba(255, 232, 120, " + (1 - prog * 0.85) + ")")
-              : (powered ? "rgba(255, 198, 92, " + (1 - prog * 0.85) + ")" : "rgba(230, 245, 255, " + (1 - prog * 0.85) + ")");
-            ctx.lineWidth = (powered ? 11 : 8) * (1 - prog * 0.5);
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.arc(state.player.x, state.player.y - 36, 46 + prog * 18, dirAng - 1.15 + prog * 0.4, dirAng + 0.95 + prog * 0.35);
-            ctx.stroke();
-            ctx.restore();
-          }
-
           if (state.player.kislapT > 0) {
             ctx.save();
             ctx.globalCompositeOperation = "lighter";
@@ -560,19 +541,7 @@
       renderables.sort(function (a, b) { return a.y - b.y; });
       for (i = 0; i < renderables.length; i++) renderables[i].draw();
 
-      // Kislap Shockwave Rings
-      for (i = 0; i < state.kislapWaves.length; i++) {
-        var w = state.kislapWaves[i];
-        var wa = Math.max(0, w.life / w.maxLife);
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.strokeStyle = "rgba(255, 234, 146, " + (wa * 0.88) + ")";
-        ctx.lineWidth = (w.thick || 3.5) * wa;
-        ctx.beginPath();
-        ctx.ellipse(w.x, w.y, w.r, w.r * 0.62, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
+      window.HirayaHD2D.renderCombatAndKislapVFX(ctx, state);
 
       window.HirayaHD2D.renderLightAndAtmosphere(ctx, m, state);
 

@@ -1,11 +1,52 @@
-/* HIRAYA v6 — HD-2D Practical-Light Rig, Coins, Floating Popups & Chapter 2 Spirit Realm FX */
+/* HIRAYA v7 — Day/Dusk/Night/Midnight Lighting, High-Quality Kislap & Extended Attack VFX */
 (function () {
   "use strict";
   var MAP_W = 1344;
   var MAP_H = 756;
 
-  function seedParticles(mapId) {
+  // Calibrated lighting tint + practical light boost per time phase (preserves pixel art readability!)
+  var TIME_PROFILES = {
+    day: {
+      label: "Umaga", icon: "☀️",
+      tint: "rgba(255, 246, 214, 0.08)",
+      tintOp: "screen",
+      indoorTint: "rgba(255, 244, 206, 0.06)",
+      lightBoost: 0.72,
+      heroLantern: 0.0
+    },
+    dusk: {
+      label: "Dapithapon", icon: "🌅",
+      tint: "rgba(255, 162, 82, 0.11)",
+      tintOp: "multiply",
+      indoorTint: "rgba(255, 190, 120, 0.06)",
+      lightBoost: 1.05,
+      heroLantern: 0.12
+    },
+    night: {
+      label: "Gabi", icon: "🌙",
+      tint: "rgba(24, 38, 86, 0.44)",
+      tintOp: "multiply",
+      indoorTint: "rgba(26, 36, 74, 0.24)",
+      lightBoost: 1.48,
+      heroLantern: 0.40
+    },
+    midnight: {
+      label: "Hatinggabi", icon: "✨",
+      tint: "rgba(16, 18, 54, 0.60)",
+      tintOp: "multiply",
+      indoorTint: "rgba(20, 22, 56, 0.34)",
+      lightBoost: 1.78,
+      heroLantern: 0.56
+    }
+  };
+
+  function getTimeProfile(phase) {
+    return TIME_PROFILES[phase] || TIME_PROFILES.dusk;
+  }
+
+  function seedParticles(mapId, timePhase) {
     var list = [], i;
+    var nightBoost = (timePhase === "night" || timePhase === "midnight") ? 12 : 0;
     if (mapId === "bedroom" || mapId === "shop") {
       for (i = 0; i < 18; i++) {
         list.push({
@@ -31,8 +72,19 @@
           spd: (Math.random() > 0.5 ? 1 : -1) * (0.8 + Math.random() * 1.1)
         });
       }
+      for (i = 0; i < nightBoost; i++) {
+        list.push({
+          kind: "firefly",
+          x: 70 + Math.random() * 1200,
+          y: 200 + Math.random() * 410,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.5) * 12,
+          phase: Math.random() * 6.28,
+          size: 2 + Math.random() * 2
+        });
+      }
     } else if (mapId === "balete") {
-      for (i = 0; i < 28; i++) {
+      for (i = 0; i < 28 + nightBoost; i++) {
         list.push({
           kind: "firefly",
           x: 80 + Math.random() * 1180,
@@ -54,7 +106,7 @@
         });
       }
     } else if (mapId === "diwata_station") {
-      for (i = 0; i < 32; i++) {
+      for (i = 0; i < 34 + nightBoost; i++) {
         list.push({
           kind: i < 22 ? "firefly" : "cyan_mote",
           x: 80 + Math.random() * 1180,
@@ -94,10 +146,19 @@
           p.x = Math.random() * MAP_W * 0.7;
           p.y = -15;
         }
-      } else if (p.kind === "spark" || p.kind === "puff" || p.kind === "heart" || p.kind === "ember") {
+      } else if (p.kind === "gather") {
+        // Spirals inward toward cast target
+        p.x += (p.tx - p.x) * Math.min(1, dt * 11);
+        p.y += (p.ty - p.y) * Math.min(1, dt * 11);
+        p.life -= dt;
+        if (p.life <= 0) list.splice(i, 1);
+      } else if (p.kind === "spark" || p.kind === "star" || p.kind === "puff" || p.kind === "heart" || p.kind === "ember" || p.kind === "slash_spark") {
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        if (p.kind === "spark" || p.kind === "ember") { p.vx *= 0.94; p.vy *= 0.94; }
+        if (p.kind === "spark" || p.kind === "star" || p.kind === "ember" || p.kind === "slash_spark") {
+          p.vx *= Math.pow(0.18, dt);
+          p.vy *= Math.pow(0.18, dt);
+        }
         p.life -= dt;
         if (p.life <= 0) list.splice(i, 1);
       }
@@ -106,14 +167,50 @@
 
   function renderGroundPass(ctx, mapId, m, state) {
     var i, p, g;
+
+    // Ground Baybayin Rune Circles from High-Quality Kislap casts
+    if (state.kislapRunes && state.kislapRunes.length) {
+      for (i = 0; i < state.kislapRunes.length; i++) {
+        var rn = state.kislapRunes[i];
+        var a = Math.max(0, rn.life / rn.maxLife);
+        var rad = rn.r * (0.72 + (1 - a) * 0.36);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.translate(rn.x, rn.y);
+        ctx.scale(1, 0.54);
+        ctx.rotate(rn.rot);
+        ctx.strokeStyle = rn.powered
+          ? ("rgba(150, 255, 240, " + (a * 0.85) + ")")
+          : ("rgba(255, 232, 136, " + (a * 0.82) + ")");
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Inner dashed rune ring + 6 geometric star vertices
+        ctx.strokeStyle = "rgba(255, 248, 200, " + (a * 0.72) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var ang = (Math.PI * 2 * k) / 6;
+          var ang2 = (Math.PI * 2 * ((k + 2) % 6)) / 6;
+          ctx.moveTo(Math.cos(ang) * rad * 0.84, Math.sin(ang) * rad * 0.84);
+          ctx.lineTo(Math.cos(ang2) * rad * 0.84, Math.sin(ang2) * rad * 0.84);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     if (mapId === "dapithapon" && m.puddles) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
+      var pBoost = (state.timePhase === "night" || state.timePhase === "midnight") ? 1.45 : 1.0;
       for (i = 0; i < m.puddles.length; i++) {
         p = m.puddles[i];
-        var shimmer = 0.16 + Math.sin(state.time * 2.6 + p.x * 0.03) * 0.07;
+        var shimmer = (0.16 + Math.sin(state.time * 2.6 + p.x * 0.03) * 0.07) * pBoost;
         g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.w * 0.6);
-        g.addColorStop(0, "rgba(255, 208, 110, " + shimmer + ")");
+        g.addColorStop(0, "rgba(255, 208, 110, " + Math.min(0.6, shimmer) + ")");
         g.addColorStop(1, "rgba(255, 180, 70, 0)");
         ctx.fillStyle = g;
         ctx.fillRect(p.x - p.w, p.y - p.h, p.w * 2, p.h * 2);
@@ -142,19 +239,19 @@
         var st = m.stones[i];
         var lit = state.stones[st.idx];
         var isNext = (st.idx === nextIdx);
-        var pulse = lit ? (0.42 + Math.sin(state.time * 3.2 + st.idx) * 0.1) : (isNext && state.items.transistor ? (0.22 + Math.sin(state.time * 5.2) * 0.12) : (0.08 + Math.sin(state.time * 2 + st.idx) * 0.04));
+        var pulse = lit ? (0.44 + Math.sin(state.time * 3.2 + st.idx) * 0.1) : (isNext && state.items.transistor ? (0.24 + Math.sin(state.time * 5.2) * 0.12) : (0.09 + Math.sin(state.time * 2 + st.idx) * 0.04));
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
-        g = ctx.createRadialGradient(st.x, st.y, 4, st.x, st.y, lit ? 78 : 42);
+        g = ctx.createRadialGradient(st.x, st.y, 4, st.x, st.y, lit ? 82 : 44);
         g.addColorStop(0, "rgba(255, 230, 128, " + pulse + ")");
         g.addColorStop(1, "rgba(255, 180, 50, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(st.x, st.y, lit ? 78 : 42, 0, Math.PI * 2);
+        ctx.arc(st.x, st.y, lit ? 82 : 44, 0, Math.PI * 2);
         ctx.fill();
 
         if (lit) {
-          var beamAlpha = state.cutscene && state.cutscene.active ? 0.8 : 0.42;
+          var beamAlpha = state.cutscene && state.cutscene.active ? 0.82 : 0.44;
           ctx.strokeStyle = "rgba(255, 228, 128, " + (beamAlpha + Math.sin(state.time * 4 + i) * 0.12) + ")";
           ctx.lineWidth = state.cutscene && state.cutscene.active ? 5 : 2.5;
           ctx.beginPath();
@@ -193,7 +290,6 @@
     }
 
     if (mapId === "diwata_station") {
-      // Shimmering flooded station water ripples (top & bottom water zones)
       ctx.save();
       ctx.strokeStyle = "rgba(155, 224, 255, 0.25)";
       ctx.lineWidth = 1.5;
@@ -209,7 +305,6 @@
       }
       ctx.restore();
 
-      // Lever power line glow along the rusted rails when pulled!
       if (state.ch2LeverPulled) {
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
@@ -222,7 +317,6 @@
         ctx.lineTo(1165, 408);
         ctx.stroke();
 
-        // Lantern surge blooms
         var lanternPts = [[408, 248], [506, 248], [656, 244], [1020, 236]];
         for (i = 0; i < lanternPts.length; i++) {
           var lp = lanternPts[i];
@@ -237,7 +331,6 @@
         ctx.restore();
       }
 
-      // Diwata Crystal Altar seal / awakened bloom
       var aliveW = state.enemies ? state.enemies.filter(function (e) { return e.alive; }).length : 0;
       var readyAltar = state.ch2LeverPulled && aliveW === 0;
       ctx.save();
@@ -254,7 +347,7 @@
       ctx.restore();
     }
 
-    // Collectible sparkling ₱ Barya coins on the map!
+    // Collectible sparkling ₱ Barya coins
     if (m.coins && m.coins.length) {
       for (i = 0; i < m.coins.length; i++) {
         var c = m.coins[i];
@@ -293,15 +386,165 @@
     }
   }
 
+  function renderCombatAndKislapVFX(ctx, state) {
+    var i, w, sl, pr, k;
+
+    // 1. High-Quality Kislap Multi-Layer Shockwaves + Celestial Light Rays
+    if (state.kislapWaves && state.kislapWaves.length) {
+      for (i = 0; i < state.kislapWaves.length; i++) {
+        w = state.kislapWaves[i];
+        var wa = Math.max(0, w.life / w.maxLife);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        // Soft glowing ring fill
+        var wg = ctx.createRadialGradient(w.x, w.y, Math.max(1, w.r * 0.55), w.x, w.y, Math.max(2, w.r));
+        wg.addColorStop(0, "rgba(255, 240, 165, 0)");
+        wg.addColorStop(0.75, w.color || ("rgba(255, 224, 118, " + (wa * 0.35) + ")"));
+        wg.addColorStop(1, "rgba(255, 245, 200, 0)");
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y, w.r, w.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp bright rim
+        ctx.strokeStyle = w.rimColor ? w.rimColor.replace("ALPHA", (wa * 0.95).toFixed(2)) : ("rgba(255, 244, 178, " + (wa * 0.95) + ")");
+        ctx.lineWidth = (w.thick || 4.5) * wa;
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y, w.r, w.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Radial celestial rays on primary burst
+        if (w.rays) {
+          ctx.strokeStyle = "rgba(255, 250, 215, " + (wa * 0.72) + ")";
+          ctx.lineWidth = 2.2 * wa;
+          for (k = 0; k < 8; k++) {
+            var ra = (Math.PI * 2 * k) / 8 + (1 - wa) * 0.55;
+            var r0 = w.r * 0.35, r1 = w.r * 1.12;
+            ctx.beginPath();
+            ctx.moveTo(w.x + Math.cos(ra) * r0, w.y + Math.sin(ra) * r0 * 0.62);
+            ctx.lineTo(w.x + Math.cos(ra) * r1, w.y + Math.sin(ra) * r1 * 0.62);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // 2. High-Quality Multi-Layer Attack Slash Ribbons (Combo 1 / 2 / 3)
+    if (state.attackSlashes && state.attackSlashes.length) {
+      for (i = 0; i < state.attackSlashes.length; i++) {
+        sl = state.attackSlashes[i];
+        var sa = Math.max(0, sl.life / sl.maxLife);
+        var prog = 1 - sa;
+        var sweepStart = sl.reverse ? (sl.angle + 1.35 - prog * 0.65) : (sl.angle - 1.35 + prog * 0.65);
+        var sweepEnd   = sl.reverse ? (sl.angle - 1.05 - prog * 0.35) : (sl.angle + 1.05 + prog * 0.35);
+        var anticlock = !!sl.reverse;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        // Outer colored energy blade
+        ctx.strokeStyle = sl.isTala
+          ? ("rgba(255, 208, 72, " + (sa * 0.85) + ")")
+          : (sl.powered ? ("rgba(255, 185, 65, " + (sa * 0.88) + ")") : ("rgba(96, 238, 224, " + (sa * 0.85) + ")"));
+        ctx.lineWidth = (sl.width || 16) * sa;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(sl.x, sl.y, sl.r + prog * 18, sweepStart, sweepEnd, anticlock);
+        ctx.stroke();
+
+        // Inner white-hot core blade
+        ctx.strokeStyle = "rgba(255, 254, 240, " + (sa * 0.98) + ")";
+        ctx.lineWidth = Math.max(2, (sl.width || 16) * 0.38 * sa);
+        ctx.beginPath();
+        ctx.arc(sl.x, sl.y, sl.r + prog * 18, sweepStart, sweepEnd, anticlock);
+        ctx.stroke();
+
+        // Secondary trailing energy echo arc
+        ctx.strokeStyle = sl.isTala
+          ? ("rgba(255, 240, 160, " + (sa * 0.5) + ")")
+          : ("rgba(180, 255, 248, " + (sa * 0.5) + ")");
+        ctx.lineWidth = 3 * sa;
+        ctx.beginPath();
+        ctx.arc(sl.x, sl.y, sl.r - 12 + prog * 14, sweepStart, sweepEnd, anticlock);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 3. Extended Combo-3 Attack Traveling Wave Projectiles!
+    if (state.projectiles && state.projectiles.length) {
+      for (i = 0; i < state.projectiles.length; i++) {
+        pr = state.projectiles[i];
+        var pa = Math.max(0, pr.life / pr.maxLife);
+        var ang = Math.atan2(pr.vy, pr.vx);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(ang);
+
+        // Glowing aura
+        var pg = ctx.createRadialGradient(0, 0, 4, 0, 0, pr.r * 1.45);
+        pg.addColorStop(0, pr.isTala ? ("rgba(255, 248, 180, " + (pa * 0.9) + ")") : ("rgba(185, 255, 246, " + (pa * 0.9) + ")"));
+        pg.addColorStop(0.55, pr.isTala ? ("rgba(255, 188, 55, " + (pa * 0.52) + ")") : ("rgba(72, 212, 200, " + (pa * 0.52) + ")"));
+        pg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(0, 0, pr.r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (pr.isTala) {
+          // Tala's Radiant Parol Starbeam Bolt
+          ctx.fillStyle = "rgba(255, 252, 224, " + Math.min(1, pa * 1.2) + ")";
+          ctx.beginPath();
+          for (k = 0; k < 8; k++) {
+            var sr = (k % 2 === 0) ? pr.r * 0.85 : pr.r * 0.34;
+            var sa2 = (Math.PI * 2 * k) / 8 + state.time * 12;
+            if (k === 0) ctx.moveTo(Math.cos(sa2) * sr, Math.sin(sa2) * sr);
+            else ctx.lineTo(Math.cos(sa2) * sr, Math.sin(sa2) * sr);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Lakan's Extended Crescent Wind-Blade Wave
+          ctx.strokeStyle = pr.powered ? "rgba(255, 212, 92, 0.95)" : "rgba(118, 248, 236, 0.95)";
+          ctx.lineWidth = 10;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(-10, 0, pr.r * 0.95, -1.15, 1.15);
+          ctx.stroke();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(-8, 0, pr.r * 0.95, -1.0, 1.0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+  }
+
   function renderLightAndAtmosphere(ctx, m, state) {
     var i, g, p;
+    var prof = getTimeProfile(state.timePhase);
+    var isIndoor = (state.mapId === "bedroom" || state.mapId === "shop");
+
+    // 1. Day / Dusk / Night / Midnight Color Grading Pass (drawn BEFORE practical lights so lamps punch cleanly through darkness!)
+    ctx.save();
+    ctx.globalCompositeOperation = prof.tintOp;
+    ctx.fillStyle = isIndoor ? prof.indoorTint : prof.tint;
+    ctx.fillRect(0, 0, MAP_W, MAP_H);
+    ctx.restore();
+
+    // 2. Practical Lights (scaled dynamically by Time of Day!)
     if (m.lights) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       for (i = 0; i < m.lights.length; i++) {
         var l = m.lights[i];
         var fl = 1 + Math.sin(state.time * 3.4 + l.x) * (l.flicker || 0.04);
-        var rad = l.r * fl;
+        var rad = l.r * fl * (prof.lightBoost > 1.2 ? 1.16 : 1.0);
+        ctx.globalAlpha = Math.min(1.0, prof.lightBoost);
         g = ctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, rad);
         g.addColorStop(0, l.color);
         g.addColorStop(1, "rgba(0,0,0,0)");
@@ -313,6 +556,25 @@
       ctx.restore();
     }
 
+    // 3. Hero Warm Parol / Lantern Halo at Dusk, Night & Midnight!
+    if (prof.heroLantern > 0.02) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      var hPulse = 1 + Math.sin(state.time * 3.1) * 0.05;
+      var hRad = (state.hero === "tala" ? 195 : 165) * hPulse;
+      var hx = state.player.x, hy = state.player.y - 36;
+      g = ctx.createRadialGradient(hx, hy, 8, hx, hy, hRad);
+      g.addColorStop(0, "rgba(255, 232, 152, " + prof.heroLantern + ")");
+      g.addColorStop(0.5, "rgba(255, 188, 86, " + (prof.heroLantern * 0.38) + ")");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(hx, hy, hRad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 4. Particles (including high-quality twinkling cross-star flares & gather motes)
     for (i = 0; i < state.particles.length; i++) {
       p = state.particles[i];
       if (p.kind === "dust") {
@@ -322,17 +584,31 @@
         ctx.fillStyle = "rgba(255, 232, 165, 0.55)";
         ctx.fillRect(Math.round(p.x), Math.round(p.y), 2.5, 2.5);
       } else if (p.kind === "firefly") {
-        ctx.fillStyle = "rgba(255, 236, 130, " + (0.35 + Math.sin(state.time * 4 + p.phase) * 0.32) + ")";
+        ctx.fillStyle = "rgba(255, 236, 130, " + (0.38 + Math.sin(state.time * 4 + p.phase) * 0.34) + ")";
         ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
       } else if (p.kind === "cyan_mote") {
-        ctx.fillStyle = "rgba(130, 244, 255, " + (0.35 + Math.sin(state.time * 3.6 + p.phase) * 0.3) + ")";
+        ctx.fillStyle = "rgba(130, 244, 255, " + (0.38 + Math.sin(state.time * 3.6 + p.phase) * 0.32) + ")";
         ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
       } else if (p.kind === "leaf") {
         ctx.fillStyle = "rgba(88, 152, 92, 0.72)";
         ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 2.5);
-      } else if (p.kind === "spark") {
-        ctx.fillStyle = "rgba(255, 238, 156, " + Math.max(0, p.life / p.maxLife) + ")";
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), 3.5, 3.5);
+      } else if (p.kind === "gather") {
+        ctx.fillStyle = p.color || "rgba(255, 246, 175, 0.9)";
+        ctx.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, 3.5, 3.5);
+      } else if (p.kind === "star") {
+        var sta = Math.max(0, p.life / p.maxLife);
+        var sx = Math.round(p.x), sy = Math.round(p.y);
+        var sr = Math.max(2, Math.round((p.size || 5) * sta));
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = p.color || ("rgba(255, 250, 195, " + sta + ")");
+        ctx.fillRect(sx - sr, sy - 1, sr * 2 + 1, 2);
+        ctx.fillRect(sx - 1, sy - sr, 2, sr * 2 + 1);
+        ctx.restore();
+      } else if (p.kind === "spark" || p.kind === "slash_spark") {
+        var spa = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color ? p.color.replace("ALPHA", spa.toFixed(2)) : ("rgba(255, 238, 156, " + spa + ")");
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size || 3.5, p.size || 3.5);
       } else if (p.kind === "ember") {
         ctx.fillStyle = "rgba(255, 138, 66, " + Math.max(0, p.life / p.maxLife) + ")";
         ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
@@ -355,7 +631,7 @@
       }
     }
 
-    // Floating Damage / Crit / Barya Popups
+    // 5. Floating Damage / Crit / XP / Barya Popups
     if (state.popups && state.popups.length) {
       ctx.save();
       ctx.textAlign = "center";
@@ -374,9 +650,11 @@
   }
 
   window.HirayaHD2D = {
+    getTimeProfile: getTimeProfile,
     seedParticles: seedParticles,
     updateParticles: updateParticles,
     renderGroundPass: renderGroundPass,
+    renderCombatAndKislapVFX: renderCombatAndKislapVFX,
     renderLightAndAtmosphere: renderLightAndAtmosphere
   };
 })();
