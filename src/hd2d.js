@@ -7,7 +7,7 @@
   // Calibrated lighting tint + practical light boost per time phase (preserves pixel art readability!)
   var TIME_PROFILES = {
     day: {
-      label: "Umaga", icon: "☀️",
+      label: "Umaga", icon: "Umaga", img: "dist/assets/ui/icon-day.png",
       tint: "rgba(255, 246, 214, 0.08)",
       tintOp: "screen",
       indoorTint: "rgba(255, 244, 206, 0.06)",
@@ -15,7 +15,7 @@
       heroLantern: 0.0
     },
     dusk: {
-      label: "Dapithapon", icon: "🌅",
+      label: "Dapithapon", icon: "Dapithapon", img: "dist/assets/ui/icon-dusk.png",
       tint: "rgba(255, 162, 82, 0.11)",
       tintOp: "multiply",
       indoorTint: "rgba(255, 190, 120, 0.06)",
@@ -23,7 +23,7 @@
       heroLantern: 0.12
     },
     night: {
-      label: "Gabi", icon: "🌙",
+      label: "Gabi", icon: "Gabi", img: "dist/assets/ui/icon-night.png",
       tint: "rgba(24, 38, 86, 0.44)",
       tintOp: "multiply",
       indoorTint: "rgba(26, 36, 74, 0.24)",
@@ -31,7 +31,7 @@
       heroLantern: 0.40
     },
     midnight: {
-      label: "Hatinggabi", icon: "✨",
+      label: "Hatinggabi", icon: "Hatinggabi", img: "dist/assets/ui/icon-midnight.png",
       tint: "rgba(16, 18, 54, 0.60)",
       tintOp: "multiply",
       indoorTint: "rgba(20, 22, 56, 0.34)",

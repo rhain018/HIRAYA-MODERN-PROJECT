@@ -1,4 +1,4 @@
-/* HIRAYA v7 — Bag System, Profile & Stats, Canon Siblings, High-VFX Kislap & Extended Attack, Day/Dusk/Night/Midnight & Sleep */
+/* HIRAYA v10 — Bag System, Profile & Stats, Canon Siblings, High-VFX Kislap & Extended Attack, Day/Dusk/Night/Midnight & Sleep */
 (function () {
   "use strict";
 
@@ -16,7 +16,44 @@
   if (rLakan) rLakan.src = MANIFEST.lakanPortrait;
   if (rTala) rTala.src = MANIFEST.talaPortrait;
 
-  var SAVE_KEY = "hiraya_save_v7";
+  var SAVE_KEY = "hiraya_save_v10";
+  var UI_ICONS = {
+    attack: "dist/assets/ui/btn-attack.png",
+    kislap: "dist/assets/ui/btn-kislap.png",
+    inspect: "dist/assets/ui/btn-inspect.png",
+    talk: "dist/assets/ui/btn-talk.png",
+    bag: "dist/assets/ui/icon-bag.png",
+    profile: "dist/assets/ui/icon-profile.png",
+    soundOn: "dist/assets/ui/icon-sound-on.png",
+    soundOff: "dist/assets/ui/icon-sound-off.png",
+    gear: "dist/assets/ui/icon-gear.png",
+    fullscreen: "dist/assets/ui/icon-fullscreen.png",
+    hp: "dist/assets/ui/icon-hp.png",
+    mp: "dist/assets/ui/icon-mp.png",
+    def: "dist/assets/ui/icon-def.png",
+    agi: "dist/assets/ui/icon-agi.png",
+    barya: "dist/assets/ui/icon-barya.png",
+    day: "dist/assets/ui/icon-day.png",
+    dusk: "dist/assets/ui/icon-dusk.png",
+    night: "dist/assets/ui/icon-night.png",
+    midnight: "dist/assets/ui/icon-midnight.png",
+    bed: "dist/assets/ui/icon-bed.png",
+    door: "dist/assets/ui/icon-door.png",
+    shop: "dist/assets/ui/icon-shop.png",
+    paw: "dist/assets/ui/icon-paw.png",
+    notebook: "dist/assets/ui/item-notebook.png",
+    transistor: "dist/assets/ui/item-transistor.png",
+    agimat: "dist/assets/ui/item-agimat.png",
+    pandesal: "dist/assets/ui/item-pandesal.png",
+    taho: "dist/assets/ui/item-taho.png",
+    halohalo: "dist/assets/ui/item-halohalo.png",
+    barako: "dist/assets/ui/item-barako.png",
+    tungkod: "dist/assets/ui/gear-tungkod.png",
+    parol: "dist/assets/ui/gear-parol.png"
+  };
+  function uiImg(key, cls, alt) {
+    return '<img class="px-ico ' + (cls || "sm") + '" src="' + (UI_ICONS[key] || key) + '" alt="' + (alt || "") + '" />';
+  }
   var TIME_PHASES = ["day", "dusk", "night", "midnight"];
   var PHASE_DURATION = 85; // seconds per time phase
 
@@ -52,10 +89,10 @@
   };
 
   var SHOP_MENU = [
-    { id: "pandesal", icon: "🥖", name: "Mainit na Pandesal",    price: 5,  desc: "+30 HP at +25 MP agad." },
-    { id: "taho",     icon: "🍮", name: "Mainit na Taho",        price: 10, desc: "+15 HP at +28% Bilis ng Takbo (45s)." },
-    { id: "halohalo", icon: "🍧", name: "Espesyal na Halo-Halo", price: 15, desc: "+40 HP at +50% Lakas ng Atake & Kislap (60s)." },
-    { id: "barako",   icon: "☕", name: "Kapeng Barako",         price: 12, desc: "+40 MP at Mabilis na MP Regen (60s)." }
+    { id: "pandesal", img: "dist/assets/ui/item-pandesal.png", name: "Mainit na Pandesal",    price: 5,  desc: "+30 HP at +25 MP agad." },
+    { id: "taho",     img: "dist/assets/ui/item-taho.png",     name: "Mainit na Taho",        price: 10, desc: "+15 HP at +28% Bilis ng Takbo (45s)." },
+    { id: "halohalo", img: "dist/assets/ui/item-halohalo.png", name: "Espesyal na Halo-Halo", price: 15, desc: "+40 HP at +50% Lakas ng Atake & Kislap (60s)." },
+    { id: "barako",   img: "dist/assets/ui/item-barako.png",   name: "Kapeng Barako",         price: 12, desc: "+40 MP at Mabilis na MP Regen (60s)." }
   ];
 
   var GEAR_UPGRADE_COSTS = [0, 15, 30]; // Tier 1 -> 2 (₱15), Tier 2 -> 3 (₱30)
@@ -109,6 +146,7 @@
     debugOverlay: false,
     grayscale: false,
     transitioning: false,
+    orientationLocked: !!(window.HirayaOrientation && window.HirayaOrientation.isPortraitBlocked()),
     paused: false,
     route: [],
     routeTargetInteract: null,
@@ -172,7 +210,7 @@
         life: 0.85, maxLife: 0.85, thick: 5, rays: true,
         color: "rgba(130, 255, 225, 0.35)", rimColor: "rgba(180, 255, 240, ALPHA)"
       });
-      showToast("✦ LEVEL UP! Lv. " + state.level + " (+2 Stat Points sa Profile!)");
+      showToast("LEVEL UP! Lv. " + state.level + " (+2 Stat Points sa Profile!)");
     } else if (label) {
       showToast(label);
     }
@@ -182,7 +220,7 @@
 
   function hasValidSave() {
     try {
-      var raw = window.localStorage ? (window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem("hiraya_save_v6") || window.localStorage.getItem("hiraya_save_v3")) : null;
+      var raw = window.localStorage ? (window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem("hiraya_save_v7") || window.localStorage.getItem("hiraya_save_v6") || window.localStorage.getItem("hiraya_save_v3")) : null;
       if (!raw) return false;
       var d = JSON.parse(raw);
       return !!(d && HERO_META[d.hero] && MAPS[d.mapId]);
@@ -232,7 +270,7 @@
   function loadGame() {
     try {
       if (!window.localStorage) return false;
-      var raw = window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem("hiraya_save_v6") || window.localStorage.getItem("hiraya_save_v3");
+      var raw = window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem("hiraya_save_v7") || window.localStorage.getItem("hiraya_save_v6") || window.localStorage.getItem("hiraya_save_v3");
       if (!raw) return false;
       var d = JSON.parse(raw);
       if (!d || !HERO_META[d.hero] || !MAPS[d.mapId]) return false;
@@ -290,7 +328,7 @@
     if (key === "pandesal" || key === "taho" || key === "halohalo" || key === "barako") {
       state.bag[key] = (state.bag[key] || 0) + 1;
       AUDIO.sfxItem();
-      showToast("🎒 " + toastMsg);
+      showToast(toastMsg);
       updateStatusHUD();
       saveGame(true);
       return;
@@ -298,7 +336,7 @@
     if (state.items[key]) return;
     state.items[key] = true;
     AUDIO.sfxItem();
-    showToast("✦ " + toastMsg);
+    showToast("" + toastMsg);
     gainXP(15);
     updateStatusHUD();
     saveGame(true);
@@ -313,22 +351,22 @@
       state.hp = Math.min(state.maxHp, state.hp + 30);
       state.mp = Math.min(state.maxMp, state.mp + 25);
       addPopup(state.player.x, state.player.y - 72, "+30 HP / +25 MP", "#9ef7b0", false);
-      showToast("🥖 Kinain ang Mainit na Pandesal! (+30 HP, +25 MP)");
+      showToast("Kinain ang Mainit na Pandesal! (+30 HP, +25 MP)");
     } else if (id === "taho") {
       state.hp = Math.min(state.maxHp, state.hp + 15);
       state.buffs.speedT = 45;
-      addPopup(state.player.x, state.player.y - 72, "⚡ TAHO SPEED!", "#a4f5ff", false);
-      showToast("🍮 Mainit na Taho! +28% Bilis ng Takbo sa loob ng 45s!");
+      addPopup(state.player.x, state.player.y - 72, "TAHO SPEED!", "#a4f5ff", false);
+      showToast("Mainit na Taho! +28% Bilis ng Takbo sa loob ng 45s!");
     } else if (id === "halohalo") {
       state.hp = Math.min(state.maxHp, state.hp + 40);
       state.buffs.powerT = 60;
-      addPopup(state.player.x, state.player.y - 72, "🍧 POWER UP!", "#ffe478", true);
-      showToast("🍧 Espesyal na Halo-Halo! +50% Lakas ng Atake & Kislap (60s)!");
+      addPopup(state.player.x, state.player.y - 72, "POWER UP!", "#ffe478", true);
+      showToast("Espesyal na Halo-Halo! +50% Lakas ng Atake & Kislap (60s)!");
     } else if (id === "barako") {
       state.mp = Math.min(state.maxMp, state.mp + 40);
       state.buffs.mpRegenT = 60;
-      addPopup(state.player.x, state.player.y - 72, "☕ MP REGEN!", "#8ccfff", false);
-      showToast("☕ Kapeng Barako! +40 MP & Mabilis na MP Regen (60s)!");
+      addPopup(state.player.x, state.player.y - 72, "MP REGEN!", "#8ccfff", false);
+      showToast("Kapeng Barako! +40 MP & Mabilis na MP Regen (60s)!");
     }
     updateStatusHUD();
     saveGame(true);
@@ -363,10 +401,10 @@
     var el = document.getElementById("buffRow");
     if (!el) return;
     var h = "";
-    if (state.buffs.speedT > 0) h += '<span class="buff-pill">⚡ Taho ' + Math.ceil(state.buffs.speedT) + 's</span>';
-    if (state.buffs.powerT > 0) h += '<span class="buff-pill">🍧 Halo-Halo ' + Math.ceil(state.buffs.powerT) + 's</span>';
-    if (state.buffs.mpRegenT > 0) h += '<span class="buff-pill">☕ Barako ' + Math.ceil(state.buffs.mpRegenT) + 's</span>';
-    if (state.timePhase === "midnight") h += '<span class="buff-pill midnight">✨ Hatinggabi Bonus</span>';
+    if (state.buffs.speedT > 0) h += '<span class="buff-pill">' + uiImg("taho", "xs") + ' Taho ' + Math.ceil(state.buffs.speedT) + 's</span>';
+    if (state.buffs.powerT > 0) h += '<span class="buff-pill">' + uiImg("halohalo", "xs") + ' Halo-Halo ' + Math.ceil(state.buffs.powerT) + 's</span>';
+    if (state.buffs.mpRegenT > 0) h += '<span class="buff-pill">' + uiImg("barako", "xs") + ' Barako ' + Math.ceil(state.buffs.mpRegenT) + 's</span>';
+    if (state.timePhase === "midnight") h += '<span class="buff-pill midnight">' + uiImg("midnight", "xs") + ' Hatinggabi Bonus</span>';
     el.innerHTML = h;
   }
 
@@ -386,7 +424,7 @@
       var qty = state.bag[it.id] || 0;
       if (qty > 0) {
         shown++;
-        html += '<button class="quick-slot" data-quse="' + it.id + '" type="button" title="Mabilisang Kainin: ' + it.name + '">' + it.icon + ' <span class="q-cnt">×' + qty + '</span></button>';
+        html += '<button class="quick-slot" data-quse="' + it.id + '" type="button" title="Mabilisang Kainin: ' + it.name + '"><img class="px-ico sm" src="' + it.img + '" alt="' + it.name + '" /><span class="q-cnt">×' + qty + '</span></button>';
       }
     }
     belt.innerHTML = html;
@@ -427,16 +465,20 @@
     document.getElementById("mpText").textContent = Math.round(state.mp) + "/" + state.maxMp;
     document.getElementById("xpMiniFill").style.width = Math.max(0, Math.min(100, (state.xp / state.xpNext) * 100)) + "%";
     document.getElementById("zoneBadge").textContent = MAPS[state.mapId].name;
+    var tbi = document.getElementById("timeBadgeIcon");
+    if (tbi && prof.img) tbi.src = prof.img;
     var tbt = document.getElementById("timeBadgeText");
-    if (tbt) tbt.textContent = prof.icon + " Araw " + state.dayCount + " · " + prof.label;
+    if (tbt) tbt.textContent = "Araw " + state.dayCount + " · " + prof.label;
     var tpf = document.getElementById("timeProgFill");
     if (tpf) tpf.style.width = Math.min(100, Math.round((state.timeProgress / PHASE_DURATION) * 100)) + "%";
-    var bagBtn = document.getElementById("btnBag");
-    if (bagBtn) bagBtn.textContent = "🎒 " + getTotalBagCount();
+    var bcb = document.getElementById("bagCountBadge");
+    if (bcb) bcb.textContent = getTotalBagCount();
     var profBtn = document.getElementById("btnProfile");
-    if (profBtn) {
-      profBtn.classList.toggle("notify", state.statPoints > 0);
-      profBtn.textContent = state.statPoints > 0 ? ("👤 +" + state.statPoints) : "👤";
+    var ppb = document.getElementById("profPtsBadge");
+    if (profBtn) profBtn.classList.toggle("notify", state.statPoints > 0);
+    if (ppb) {
+      ppb.textContent = state.statPoints > 0 ? ("+" + state.statPoints) : "";
+      ppb.classList.toggle("show", state.statPoints > 0);
     }
     renderQuickBelt();
     renderBuffRow();
@@ -451,9 +493,9 @@
       q = "Tapos na ang Kabanata 1 & 2! Matulog sa papag sa Silid-Tulugan para mag-bagong araw at mag-farm ng Barya/XP.";
     } else if (state.mapId === "diwata_station") {
       if (!state.ch2LeverPulled) {
-        q = "Kabanata 2: Hilahin ang Lumang Rail Lever at pawiin ang " + aliveW + " Alipato Wisp (Kislap ✦ + 3-Hit Atake ⚔).";
+        q = "Kabanata 2: Hilahin ang Lumang Rail Lever at pawiin ang " + aliveW + " Alipato Wisp (Kislap + 3-Hit Atake ).";
       } else if (aliveW > 0) {
-        q = "Pawiin ang " + aliveW + " Alipato Wisp (Kislap ✦ para mahilo, tapos 3-Hit Atake ⚔)!";
+        q = "Pawiin ang " + aliveW + " Alipato Wisp (Kislap para mahilo, tapos 3-Hit Atake )!";
       } else {
         q = "Tahimik na ang riles! Lumapit at suriin ang Altar ng Diwata sa kanan!";
       }
@@ -490,7 +532,7 @@
     saveGame(true);
     if (!silent) {
       var prof = HD2D.getTimeProfile(state.timePhase);
-      showToast(prof.icon + " Araw " + state.dayCount + " · " + prof.label + " na!");
+      showToast("Araw " + state.dayCount + " · " + prof.label + " na!");
     }
   }
 
@@ -506,7 +548,7 @@
       targetPhase = "day";
       AUDIO.sfxSleep();
       document.getElementById("chapKicker").textContent = "NAGPAHINGA KAYONG MAGKAPATID...";
-      document.getElementById("chapTitle").textContent = "☀️ Araw " + targetDay + " · Umaga";
+      document.getElementById("chapTitle").textContent = "Araw " + targetDay + " · Umaga";
     } else {
       var idx = TIME_PHASES.indexOf(state.timePhase);
       var nextIdx = (idx + 1) % TIME_PHASES.length;
@@ -515,7 +557,7 @@
       var nextProf = HD2D.getTimeProfile(targetPhase);
       AUDIO.sfxSleep();
       document.getElementById("chapKicker").textContent = "NAGPAHINGA SANDALI SA PAPAG...";
-      document.getElementById("chapTitle").textContent = nextProf.icon + " Araw " + targetDay + " · " + nextProf.label;
+      document.getElementById("chapTitle").textContent = "Araw " + targetDay + " · " + nextProf.label;
     }
     fade.classList.add("show");
 
@@ -537,7 +579,7 @@
         fade.classList.remove("show");
         state.transitioning = false;
         showToast(fullNextDay
-          ? ("☀️ Magandang umaga! Araw " + state.dayCount + " — Buo na ang HP/MP at may bagong ₱ Barya sa mundo!")
+          ? ("Magandang umaga! Araw " + state.dayCount + " — Buo na ang HP/MP at may bagong Barya sa mundo!")
           : ("Nagpahinga sa papag — " + HD2D.getTimeProfile(state.timePhase).label + " na!"));
       }, 950);
     }, 520);
@@ -550,14 +592,14 @@
     var nextProf = HD2D.getTimeProfile(TIME_PHASES[nextIdx]);
     var nextLabel = nextIdx === 0 ? ("Bukas · " + nextProf.label) : nextProf.label;
     openModal(
-      '<h3 class="modal-title">🛏️ Papag at Banig nina Lakan at Tala</h3>' +
+      '<h3 class="modal-title">' + uiImg("bed", "md") + '<span>Papag at Banig</span></h3>' +
       '<div class="clue-box">' +
-      '<b>Kasalukuyang Oras:</b> ' + prof.icon + ' Araw ' + state.dayCount + ' · ' + prof.label + '<br/>' +
-      'Maayos ang banig ninyong magkapatid. Kapag natulog hanggang kinabukasan, mababalik nang <b>100% ang HP at MP</b> at lilitaw muli ang mga kumikinang na ₱ Barya sa buong barangay!' +
+      '<b>Kasalukuyang Oras:</b> <img class="px-ico sm" src="' + prof.img + '" alt="" /> Araw ' + state.dayCount + ' · ' + prof.label + '<br/>' +
+      'Maayos ang banig ninyong magkapatid. Kapag natulog hanggang kinabukasan, mababalik nang <b>100% ang HP at MP</b> at lilitaw muli ang mga kumikinang na Barya sa buong barangay!' +
       '</div>' +
       '<div class="modal-actions">' +
-      '<button class="menu-btn" id="sleepNextDay">🛏️ Matulog hanggang Umaga (Araw ' + (state.dayCount + 1) + ')</button>' +
-      '<button class="menu-btn" id="sleepNextPhase">⏳ Magpahinga hanggang ' + nextProf.icon + ' ' + nextLabel + '</button>' +
+      '<button class="menu-btn cta with-ico" id="sleepNextDay">' + uiImg("day", "sm") + '<span>Matulog hanggang Umaga (Araw ' + (state.dayCount + 1) + ')</span></button>' +
+      '<button class="menu-btn with-ico" id="sleepNextPhase"><img class="px-ico sm" src="' + nextProf.img + '" alt="" /><span>Magpahinga hanggang ' + nextLabel + '</span></button>' +
       '<button class="menu-btn" id="mClose">Hindi muna</button>' +
       '</div>'
     );
@@ -585,7 +627,7 @@
           anyFood = true;
           listHtml +=
             '<div class="inv-card">' +
-            '  <div class="inv-icon">' + it.icon + '</div>' +
+            '  <div class="inv-icon"><img src="' + it.img + '" alt="' + it.name + '" /></div>' +
             '  <div class="inv-info">' +
             '    <div class="inv-name">' + it.name + ' <span class="inv-qty">×' + qty + '</span></div>' +
             '    <div class="inv-desc">' + it.desc + '</div>' +
@@ -606,7 +648,7 @@
         anyKey = true;
         listHtml +=
           '<div class="inv-card key">' +
-          '  <div class="inv-icon">📖</div>' +
+          '  <div class="inv-icon"><img src="dist/assets/ui/item-notebook.png" alt="Kuwaderno" /></div>' +
           '  <div class="inv-info"><div class="inv-name">Kuwaderno ng Baybayin</div><div class="inv-desc">Tala ni Lola tungkol sa ayos ng 3 Batong Baybayin.</div></div>' +
           '  <button class="inv-act-btn" id="bagReadNote" type="button">Basahin</button>' +
           '</div>';
@@ -615,7 +657,7 @@
         anyKey = true;
         listHtml +=
           '<div class="inv-card key">' +
-          '  <div class="inv-icon">📻</div>' +
+          '  <div class="inv-icon"><img src="dist/assets/ui/item-transistor.png" alt="Transistor" /></div>' +
           '  <div class="inv-info"><div class="inv-name">Sirang Transistor</div><div class="inv-desc">Mula kay Mang Kardo—nakakasagap ng signal ng susunod na bato.</div></div>' +
           '  <button class="inv-act-btn" id="bagScanTrans" type="button">Pakinggan</button>' +
           '</div>';
@@ -624,7 +666,7 @@
         anyKey = true;
         listHtml +=
           '<div class="inv-card key">' +
-          '  <div class="inv-icon">✦</div>' +
+          '  <div class="inv-icon"><img src="dist/assets/ui/item-agimat.png" alt="Agimat" /></div>' +
           '  <div class="inv-info"><div class="inv-name">Agimat ng Hiraya</div><div class="inv-desc">Basbas ng Diwata ng Balete (+20 Max HP, +10 Max MP, Mas Malakas na Kislap).</div></div>' +
           '  <span class="inv-equipped">AKTIBO</span>' +
           '</div>';
@@ -643,7 +685,7 @@
         : '<span class="inv-equipped">MAX</span>';
       listHtml +=
         '<div class="inv-card gear">' +
-        '  <div class="inv-icon">' + (state.hero === "lakan" ? "🪵" : "🏮") + '</div>' +
+        '  <div class="inv-icon"><img src="' + (state.hero === "lakan" ? UI_ICONS.tungkod : UI_ICONS.parol) + '" alt="Weapon" /></div>' +
         '  <div class="inv-info">' +
         '    <div class="inv-name">' + meta.weaponName + ' · <span class="inv-qty">' + tierLabel + '</span></div>' +
         '    <div class="inv-desc">Pinalalawak ang 3-Hit Extended Attack Wave at pinatitingkad ang High-VFX Kislap! (+' + ((state.weaponTier - 1) * 8) + ' ATK/KSL)</div>' +
@@ -657,7 +699,7 @@
     }
 
     openModal(
-      '<h3 class="modal-title">🎒 Bag ni ' + meta.name + ' <span style="float:right;font-size:15px;color:#ffe88c;">₱' + state.barya + '</span></h3>' +
+      '<h3 class="modal-title">' + uiImg("bag", "md") + '<span>Bag ni ' + meta.name + '</span><span class="modal-title-right">' + uiImg("barya", "sm") + '₱' + state.barya + '</span></h3>' +
       '<div class="tab-bar">' +
       '  <button class="tab-btn' + (cur === "all" ? " active" : "") + '" data-btab="all" type="button">Lahat</button>' +
       '  <button class="tab-btn' + (cur === "merienda" ? " active" : "") + '" data-btab="merienda" type="button">Merienda</button>' +
@@ -689,8 +731,8 @@
     if (st) st.onclick = function () {
       AUDIO.sfxUi();
       var ni = getNextStoneIdx();
-      if (ni === -1) showToast("📻 Tahimik na ang static—bukas na ang lagusan sa Balete!");
-      else showToast("📻 Signal: Hinahanap ang " + MAPS.balete.stones[ni].name + " (" + MAPS.balete.stones[ni].roman + ")!");
+      if (ni === -1) showToast("Tahimik na ang static—bukas na ang lagusan sa Balete!");
+      else showToast("Signal: Hinahanap ang " + MAPS.balete.stones[ni].name + " (" + MAPS.balete.stones[ni].roman + ")!");
     };
     var upg = document.getElementById("bagUpgradeGear");
     if (upg) upg.onclick = function () {
@@ -701,7 +743,7 @@
       state.stats.atk += 4;
       state.stats.ksl += 4;
       AUDIO.sfxLevelUp();
-      showToast("✦ Na-upgrade ang " + meta.weaponName + " sa Tier " + state.weaponTier + "! Mas malawak na ang Attack & Kislap VFX!");
+      showToast("Na-upgrade ang " + meta.weaponName + " sa Tier " + state.weaponTier + "! Mas malawak na ang Attack & Kislap VFX!");
       updateStatusHUD();
       saveGame(true);
       openBagModal(cur);
@@ -733,14 +775,14 @@
       var btn = pts > 0 ? ('<button class="stat-plus-btn" data-stat="' + key + '" type="button">+1</button>') : '';
       return (
         '<div class="stat-row">' +
-        '  <div><span class="stat-lbl">' + icon + ' ' + label + '</span><div class="stat-hint">' + hint + '</div></div>' +
+        '  <div><span class="stat-lbl">' + uiImg(icon, "sm") + '<span>' + label + '</span></span><div class="stat-hint">' + hint + '</div></div>' +
         '  <div class="stat-val-wrap"><span class="stat-val">' + baseVal + bonus + '</span>' + btn + '</div>' +
         '</div>'
       );
     }
 
     openModal(
-      '<h3 class="modal-title">👤 Profile at Stats</h3>' +
+      '<h3 class="modal-title">' + uiImg("profile", "md") + '<span>Profile at Stats</span></h3>' +
       '<div class="prof-header">' +
       '  <div class="prof-avatar"><img src="' + meta.portraitUrl + '" alt="' + meta.name + '" /></div>' +
       '  <div class="prof-meta">' +
@@ -751,23 +793,23 @@
       '</div>' +
       '<div class="sibling-card">' +
       '  <img src="' + meta.siblingPortrait + '" alt="' + meta.siblingName + '" />' +
-      '  <div><b>Magkapatid: Lakan (Kuya) &amp; Tala (Bunso)</b><div style="font-size:11.5px;color:#cde4dc;">' + meta.siblingRelation + ': ' + meta.siblingName + ' · ' + prof.icon + ' Araw ' + state.dayCount + ' (' + prof.label + ')</div></div>' +
+      '  <div><b>Magkapatid: Lakan (Kuya) &amp; Tala (Bunso)</b><div style="font-size:11.5px;color:#cde4dc;">' + meta.siblingRelation + ': ' + meta.siblingName + ' · ' + '<img class="px-ico xs" src="' + prof.img + '" alt="" /> Araw ' + state.dayCount + ' (' + prof.label + ')</div></div>' +
       '</div>' +
-      (pts > 0 ? '<div class="stat-pts-banner">✦ May <b>' + pts + ' Stat Point' + (pts > 1 ? 's' : '') + '</b> ka! Pindutin ang +1 para palakasin ang bida mo.</div>' : '') +
+      (pts > 0 ? '<div class="stat-pts-banner">May <b>' + pts + ' Stat Point' + (pts > 1 ? 's' : '') + '</b> ka! Pindutin ang +1 para palakasin ang bida mo.</div>' : '') +
       '<div class="stat-grid">' +
-      statRow("atk", "⚔", "ATK (Atake)", state.stats.atk, eff.atk, "Lakas ng 3-Hit Combo & Wave") +
-      statRow("ksl", "✦", "KSL (Kislap)", state.stats.ksl, eff.ksl, "Laki, Stun at Damage ng Kislap") +
-      statRow("agi", "⚡", "AGI (Liksi)", state.stats.agi, eff.agi, "Bilis ng lakad/takbo at Crit") +
-      statRow("def", "🛡️", "DEF (Tibay)", state.stats.def, eff.def, "Bawas sa tama ng Alipato") +
+      statRow("atk", "attack", "ATK (Atake)", state.stats.atk, eff.atk, "Lakas ng 3-Hit Combo & Wave") +
+      statRow("ksl", "kislap", "KSL (Kislap)", state.stats.ksl, eff.ksl, "Laki, Stun at Damage ng Kislap") +
+      statRow("agi", "agi", "AGI (Liksi)", state.stats.agi, eff.agi, "Bilis ng lakad/takbo at Crit") +
+      statRow("def", "def", "DEF (Tibay)", state.stats.def, eff.def, "Bawas sa tama ng Alipato") +
       '</div>' +
       '<div class="prof-records">' +
-      '  <span>🔥 Alipato: <b>' + state.records.wispsDefeated + '</b></span>' +
-      '  <span>🪙 Barya: <b>₱' + state.barya + '</b></span>' +
-      '  <span>🛏️ Araw: <b>' + state.dayCount + '</b></span>' +
-      '  <span>🪨 Bato: <b>' + state.stones.filter(Boolean).length + '/3</b></span>' +
+      '  <span>' + uiImg("attack", "xs") + ' Alipato: <b>' + state.records.wispsDefeated + '</b></span>' +
+      '  <span>' + uiImg("barya", "xs") + ' Barya: <b>₱' + state.barya + '</b></span>' +
+      '  <span>' + uiImg("bed", "xs") + ' Araw: <b>' + state.dayCount + '</b></span>' +
+      '  <span>' + uiImg("agimat", "xs") + ' Bato: <b>' + state.stones.filter(Boolean).length + '/3</b></span>' +
       '</div>' +
       '<div class="modal-actions">' +
-      '  <button class="menu-btn" id="profOpenBag">🎒 Buksan ang Bag</button>' +
+      '  <button class="menu-btn with-ico" id="profOpenBag">' + uiImg("bag", "sm") + '<span>Buksan ang Bag</span></button>' +
       '  <button class="menu-btn" id="mClose">Isara</button>' +
       '</div>'
     );
@@ -925,19 +967,20 @@
       var owned = state.bag[it.id] || 0;
       rows +=
         '<div class="shop-item">' +
+        '  <div class="inv-icon"><img src="' + it.img + '" alt="' + it.name + '" /></div>' +
         '  <div class="shop-item-info">' +
-        '    <div class="shop-item-name">' + it.icon + ' ' + it.name + (owned > 0 ? ' <span class="inv-qty">(Bag: ' + owned + ')</span>' : '') + '</div>' +
+        '    <div class="shop-item-name">' + it.name + (owned > 0 ? ' <span class="inv-qty">(Bag: ' + owned + ')</span>' : '') + '</div>' +
         '    <div class="shop-item-desc">' + it.desc + '</div>' +
         '  </div>' +
         '  <button class="shop-buy-btn" data-shop="' + it.id + '"' + (canAfford ? '' : ' disabled') + '>Bili ₱' + it.price + '</button>' +
         '</div>';
     }
     openModal(
-      '<h3 class="modal-title">🏪 Tindang Luz · Merienda</h3>' +
-      '<div class="shop-wallet">Barya mo: <b>₱' + state.barya + '</b> · Mapupunta sa 🎒 Bag</div>' +
+      '<h3 class="modal-title">' + uiImg("shop", "md") + '<span>Tindang Luz · Merienda</span></h3>' +
+      '<div class="shop-wallet">' + uiImg("barya", "sm") + '<span>Barya mo: <b>₱' + state.barya + '</b> · Mapupunta sa Bag</span></div>' +
       '<div class="shop-list">' + rows + '</div>' +
       '<div class="modal-actions">' +
-      '  <button class="menu-btn" id="shopGoBag">🎒 Buksan ang Bag</button>' +
+      '  <button class="menu-btn with-ico" id="shopGoBag">' + uiImg("bag", "sm") + '<span>Buksan ang Bag</span></button>' +
       '  <button class="menu-btn" id="mClose">Isara ang Tindahan</button>' +
       '</div>'
     );
@@ -963,7 +1006,7 @@
     state.barya -= it.price;
     state.bag[id] = (state.bag[id] || 0) + 1;
     AUDIO.sfxBuy();
-    showToast("🎒 Nabili: " + it.icon + " " + it.name + " (nasa Bag mo na!)");
+    showToast("Nabili: " + it.name + " (nasa Bag mo na!)");
     updateStatusHUD();
     saveGame(true);
     openMeriendaShop();
@@ -1214,7 +1257,7 @@
         state.transitioning = false;
         if (!chapterBanner) {
           var p = HD2D.getTimeProfile(state.timePhase);
-          showZoneBanner(p.icon + " ARAW " + state.dayCount + " · " + p.label.toUpperCase(), MAPS[mapId].name);
+          showZoneBanner("ARAW " + state.dayCount + " · " + p.label.toUpperCase(), MAPS[mapId].name);
         }
       }, chapterBanner ? 1150 : 260);
     }, 450);
@@ -1262,7 +1305,7 @@
           state.ch2LeverPulled = true;
           AUDIO.sfxLever();
           state.camera.shake = 4.0;
-          gainXP(40, "✦ Sumindi ang mga parol sa buong riles! (+40 XP)");
+          gainXP(40, "Sumindi ang mga parol sa buong riles! (+40 XP)");
         },
         onPetDog: function () {
           state.dogHappyT = 2.6;
@@ -1314,7 +1357,7 @@
     en.vy = Math.sin(ka) * ((kbForce || 240) * 0.58);
     AUDIO.sfxEnemyHit(isCrit);
     state.camera.shake = isCrit ? 4.8 : 2.6;
-    addPopup(en.x, en.y - 68, isCrit ? ("✦ CRIT -" + dmg + "!") : ("-" + dmg), isCrit ? "#ffe870" : "#ff9b85", isCrit);
+    addPopup(en.x, en.y - 68, isCrit ? ("CRIT -" + dmg + "!") : ("-" + dmg), isCrit ? "#ffe870" : "#ff9b85", isCrit);
 
     // High-VFX burst sparks & cross-star glints on hit
     for (var s = 0; s < (isCrit ? 16 : 10); s++) {
@@ -1342,7 +1385,7 @@
       gainXP(xpDrop);
       var rem = state.enemies.filter(function (x) { return x.alive; }).length;
       if (rem === 0) {
-        showToast("✦ Napawi na lahat ng Alipato Wisp!");
+        showToast("Napawi na lahat ng Alipato Wisp!");
       }
     }
   }
@@ -1564,7 +1607,7 @@
           stunnedAny = true;
           en.stunT = stunDur;
           en.state = "patrol";
-          addPopup(en.x, en.y - 84, "✦ HILO!", "#fff099", true);
+          addPopup(en.x, en.y - 84, "HILO!", "#fff099", true);
           damageEnemy(en, kslDmg, false, 290, state.player.x, state.player.y);
         }
       }
@@ -1590,7 +1633,7 @@
           state.kislapWaves.push({ x: closestUnlit.x, y: closestUnlit.y, r: 8, maxR: 155, life: 0.95, maxLife: 0.95, thick: 5, rays: true });
           AUDIO.sfxStoneAwake(closestUnlit.idx);
           var count = state.stones.filter(Boolean).length;
-          gainXP(30, "✦ " + closestUnlit.name + " (" + closestUnlit.roman + ") nagising! (" + count + "/3)");
+          gainXP(30, "" + closestUnlit.name + " (" + closestUnlit.roman + ") nagising! (" + count + "/3)");
           if (state.stones.every(Boolean)) {
             setTimeout(function () {
               openSpeech(
@@ -1795,7 +1838,7 @@
   });
   document.getElementById("timeBadge").addEventListener("click", function (e) {
     e.stopPropagation(); AUDIO.sfxUi();
-    showToast("🛏️ Matulog sa Papag sa Silid-Tulugan para laktawan ang oras o araw!");
+    showToast("Matulog sa Papag sa Silid-Tulugan para laktawan ang oras o araw!");
   });
   document.getElementById("questPill").addEventListener("click", function (e) {
     e.stopPropagation(); AUDIO.sfxUi();
@@ -1836,7 +1879,7 @@
   var buffTickAccum = 0;
 
   function updateGameplay(dt) {
-    if (state.paused || state.transitioning) return;
+    if (state.paused || state.transitioning || state.orientationLocked) return;
     if (state.cutscene.active) { updateCutscene(dt); return; }
 
     // Brief crunchy hitstop freeze on heavy hits
@@ -2066,28 +2109,30 @@
     var near = findNearestHotspot(108);
     var promptEl = document.getElementById("interactPrompt");
     var btnInt = document.getElementById("btnInteract");
-    var intIcon = document.getElementById("btnIntIcon");
+    var intMed = document.getElementById("btnIntMedallion");
+    var intFrame = document.getElementById("btnIntFrame");
+    var intCtxImg = document.getElementById("btnIntCtxImg");
     var intLbl = document.getElementById("btnIntLbl");
     var vs = renderer.getViewSize();
     if (near) {
       var lbl = near.label;
-      var ctxIcon = "🔍", ctxWord = "Suriin";
+      var ctxWord = "Suriin", medallion = UI_ICONS.inspect, badgeImg = null;
       if (near.isCompanion) {
         lbl = "Usap: " + (state.hero === "lakan" ? "Tala (Bunso)" : "Kuya Lakan");
-        ctxIcon = "💬"; ctxWord = "Usap";
+        ctxWord = "Usap"; medallion = UI_ICONS.talk;
       } else if (near.id === "balete_tree" && state.finalePlayed) {
-        lbl = "✦ Pumasok sa Lagusan (Kabanata 2)";
-        ctxIcon = "✦"; ctxWord = "Portal";
+        lbl = "Pumasok sa Lagusan (Kabanata 2)";
+        ctxWord = "Portal"; medallion = UI_ICONS.kislap;
       } else if (near.type === "bed") {
-        ctxIcon = "🛏️"; ctxWord = "Tulog";
+        ctxWord = "Tulog"; badgeImg = UI_ICONS.bed;
       } else if (near.type === "exit") {
-        ctxIcon = "🚪"; ctxWord = near.id === "tindang_luz_door" ? "Pasok" : "Labas";
+        ctxWord = near.id === "tindang_luz_door" ? "Pasok" : "Labas"; badgeImg = UI_ICONS.door;
       } else if (near.id === "bantay_dog") {
-        ctxIcon = "🐾"; ctxWord = "Himas";
+        ctxWord = "Himas"; badgeImg = UI_ICONS.paw;
       } else if (near.id === "luz_counter") {
-        ctxIcon = "🏪"; ctxWord = "Bili";
+        ctxWord = "Bili"; badgeImg = UI_ICONS.shop;
       } else if (near.type === "talk") {
-        ctxIcon = "💬"; ctxWord = "Usap";
+        ctxWord = "Usap"; medallion = UI_ICONS.talk;
       }
       document.getElementById("promptLabel").textContent = lbl;
       var sp = renderer.worldToScreen(state, near.x, near.y - 54);
@@ -2095,12 +2140,21 @@
       promptEl.style.left = Math.max(12, Math.min(vs.w - 220, sp.x - 66)) + "px";
       promptEl.style.top = Math.max(58, Math.min(vs.h - 96, sp.y)) + "px";
       btnInt.classList.add("ready");
-      if (intIcon) intIcon.textContent = ctxIcon;
+      if (badgeImg && intFrame && intCtxImg && intMed) {
+        intMed.style.visibility = "hidden";
+        intFrame.style.display = "flex";
+        intCtxImg.src = badgeImg;
+      } else if (intFrame && intMed) {
+        intFrame.style.display = "none";
+        intMed.style.visibility = "visible";
+        intMed.src = medallion;
+      }
       if (intLbl) intLbl.textContent = ctxWord;
     } else {
       promptEl.style.display = "none";
       btnInt.classList.remove("ready");
-      if (intIcon) intIcon.textContent = "🔍";
+      if (intFrame) intFrame.style.display = "none";
+      if (intMed) { intMed.style.visibility = "visible"; intMed.src = UI_ICONS.inspect; }
       if (intLbl) intLbl.textContent = "Suriin";
     }
   }
@@ -2111,7 +2165,9 @@
     document.getElementById("csRole").textContent = meta.role;
     document.getElementById("csDesc").textContent = meta.desc;
     var wt = document.getElementById("csWeaponTag");
-    if (wt) wt.textContent = (state.hero === "lakan" ? "🪵 " : "🏮 ") + meta.weaponName;
+    var wi = document.getElementById("csWeaponIcon");
+    if (wi) wi.src = state.hero === "lakan" ? UI_ICONS.tungkod : UI_ICONS.parol;
+    if (wt) wt.textContent = meta.weaponName;
     var bs = meta.baseStats;
     var bAtk = document.getElementById("csBarAtk"), bKsl = document.getElementById("csBarKsl");
     var bAgi = document.getElementById("csBarAgi"), bDef = document.getElementById("csBarDef");
@@ -2143,7 +2199,7 @@
 
   function openNotebookModal() {
     openModal(
-      '<h3 class="modal-title">📖 Kuwaderno ng Baybayin</h3>' +
+      '<h3 class="modal-title">' + uiImg("notebook", "md") + '<span>Kuwaderno ng Baybayin</span></h3>' +
       '<div class="clue-box">' +
       '<i>"Mga apo kong Lakan at Tala — upang mabuksan ang sinaunang lagusan ng Balete, gisingin ang tatlong bato gamit ang Kislap sa wastong ayos:"</i>' +
       '<div class="clue-seq">' +
@@ -2158,12 +2214,28 @@
 
   function toggleFullscreen() {
     try {
-      if (!document.fullscreenElement) {
-        if (document.documentElement.requestFullscreen) {
+      var orient = window.HirayaOrientation;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (orient) {
+          orient.tryLockLandscape(true, function (status) {
+            if (status === "locked") {
+              showToast("Fullscreen at naka-lock sa Landscape!");
+            } else if (status === "unsupported") {
+              showToast("Fullscreen bukas. I-ikot ang phone sa Landscape (manual lock sa iOS/Safari).");
+            }
+          });
+        } else if (document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().catch(function () { showToast("Hindi suportado ang fullscreen sa browser na ito."); });
-        } else showToast("Hindi suportado ang fullscreen sa browser na ito.");
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(function () {});
+        } else {
+          showToast("Hindi suportado ang fullscreen sa browser na ito.");
+        }
+      } else {
+        if (orient) orient.unlockOrientation();
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
       }
     } catch (e) {
       showToast("Hindi suportado ang fullscreen sa browser na ito.");
@@ -2172,12 +2244,13 @@
 
   function openSettingsModal() {
     var installRow = deferredInstallPrompt
-      ? '<div class="setting-row"><span>Mobile App (Offline PWA)</span><button class="toggle-pill" id="mInstall">📲 I-install</button></div>'
+      ? '<div class="setting-row"><span>Mobile App (Offline PWA)</span><button class="toggle-pill" id="mInstall">I-install</button></div>'
       : '<div class="setting-row"><span>Mobile App (PWA)</span><span style="font-size:11px;color:#b8d7d0;">Add to Home Screen</span></div>';
     openModal(
-      '<h3 class="modal-title">Mga Setting</h3>' +
+      '<h3 class="modal-title">' + uiImg("gear", "md") + '<span>Mga Setting</span></h3>' +
       '<div class="setting-row"><span>Tunog at Musika</span><button class="toggle-pill" id="mSound">' + (AUDIO.isEnabled() ? "ON" : "OFF") + '</button></div>' +
-      '<div class="setting-row"><span>Fullscreen</span><button class="toggle-pill" id="mFs">' + (document.fullscreenElement ? "Lumabas" : "Buksan") + '</button></div>' +
+      '<div class="setting-row"><span>Fullscreen</span><button class="toggle-pill" id="mFs">' + ((document.fullscreenElement || document.webkitFullscreenElement) ? "Lumabas" : "Buksan") + '</button></div>' +
+      '<div class="setting-row"><span>Landscape Lock</span><button class="toggle-pill" id="mOrientLock">' + ((window.HirayaOrientation && window.HirayaOrientation.isOsLockActive()) ? "Naka-lock" : "I-lock") + '</button></div>' +
       installRow +
       '<div class="setting-row"><span>Grayscale Value Check (Art QA)</span><button class="toggle-pill" id="mGray">' + (state.grayscale ? "ON" : "OFF") + '</button></div>' +
       '<div class="setting-row"><span>Collision & Occlusion Overlay (F3)</span><button class="toggle-pill" id="mDbg">' + (state.debugOverlay ? "ON" : "OFF") + '</button></div>' +
@@ -2185,11 +2258,24 @@
     );
     document.getElementById("mSound").onclick = function () {
       AUDIO.setEnabled(!AUDIO.isEnabled());
-      document.getElementById("btnSoundToggle").textContent = AUDIO.isEnabled() ? "🔊" : "🔇";
+      var _si = document.getElementById("soundToggleImg"); if (_si) _si.src = AUDIO.isEnabled() ? UI_ICONS.soundOn : UI_ICONS.soundOff;
       syncTitleBgmPill();
       openSettingsModal();
     };
     document.getElementById("mFs").onclick = function () { toggleFullscreen(); closeModal(); };
+    var ol = document.getElementById("mOrientLock");
+    if (ol) {
+      ol.onclick = function () {
+        if (window.HirayaOrientation) {
+          window.HirayaOrientation.tryLockLandscape(true, function (status) {
+            if (status === "locked") showToast("Naka-lock na sa Landscape ang device!");
+            else if (status === "unsupported") showToast("Hindi suportado ng browser ang auto-lock; i-ikot ang phone sa landscape.");
+            else showToast("I-tap ang Fullscreen o i-ikot ang cellphone sa landscape.");
+          });
+        }
+        closeModal();
+      };
+    }
     var inst = document.getElementById("mInstall");
     if (inst && deferredInstallPrompt) {
       inst.onclick = function () { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; closeModal(); };
@@ -2208,13 +2294,13 @@
 
   function openPauseModal() {
     openModal(
-      '<h3 class="modal-title">Menu ng Laro</h3>' +
+      '<h3 class="modal-title">' + uiImg("gear", "md") + '<span>Menu ng Laro</span></h3>' +
       '<div class="modal-actions">' +
       '<button class="menu-btn" id="pResume">Ipagpatuloy</button>' +
-      '<button class="menu-btn" id="pBag">🎒 Bag (' + getTotalBagCount() + ')</button>' +
-      '<button class="menu-btn" id="pProfile">👤 Profile at Stats (Lv.' + state.level + ')</button>' +
+      '<button class="menu-btn with-ico" id="pBag">' + uiImg("bag", "sm") + '<span>Bag (' + getTotalBagCount() + ')</span></button>' +
+      '<button class="menu-btn with-ico" id="pProfile">' + uiImg("profile", "sm") + '<span>Profile at Stats (Lv.' + state.level + ')</span></button>' +
       '<button class="menu-btn" id="pSave">I-save ang Laro</button>' +
-      '<button class="menu-btn" id="pSettings">Mga Setting & Art QA</button>' +
+      '<button class="menu-btn with-ico" id="pSettings">' + uiImg("gear", "sm") + '<span>Mga Setting & Art QA</span></button>' +
       '<button class="menu-btn" id="pTitle">Bumalik sa Main Menu</button>' +
       '</div>'
     );
@@ -2234,9 +2320,9 @@
 
   function openAboutModal() {
     openModal(
-      '<h3 class="modal-title">Pasasalamat · HIRAYA</h3>' +
+      '<h3 class="modal-title">' + uiImg("agimat", "md") + '<span>Pasasalamat · HIRAYA</span></h3>' +
       '<p style="font-size:14px;line-height:1.55;color:#ece1c6;margin:0 0 10px;"><b>HIRAYA — Kabanata 1 & 2</b> (LOKI Studio · HIRAYA Studio) ay kuwento ng magkapatid na sina <b>Kuya Lakan</b> at <b>Tala</b>. May Bag &amp; Profile Stats system, High-VFX Kislap &amp; 3-Hit Extended Attack, at Day/Dusk/Night/Midnight cycle!</p>' +
-      '<p style="font-size:13px;line-height:1.5;color:#b8d7d0;margin:0 0 12px;"><b>Mga Kontrol:</b><br/>• Mobile: Joystick, Tap-to-Walk, ⚔ 3-Hit Atake, ✦ Kislap, Usap/Suriin, 🎒 Bag, 👤 Profile<br/>• Desktop: WASD/Arrows (Shift=takbo), J=Atake, K/Space=Kislap, E=Suriin, B=Bag, P=Profile</p>' +
+      '<p style="font-size:13px;line-height:1.5;color:#b8d7d0;margin:0 0 12px;"><b>Mga Kontrol:</b><br/>• Mobile: Joystick, Tap-to-Walk, Atake (3-Hit), Kislap, Usap/Suriin, Bag, Profile<br/>• Desktop: WASD/Arrows (Shift=takbo), J=Atake, K/Space=Kislap, E=Suriin, B=Bag, P=Profile</p>' +
       '<div class="modal-actions"><button class="menu-btn" id="mClose">Isara</button></div>'
     );
     document.getElementById("mClose").onclick = closeModal;
@@ -2244,7 +2330,7 @@
 
   function openWorldModal() {
     openModal(
-      '<h3 class="modal-title">✦ Mundo ng Hiraya</h3>' +
+      '<h3 class="modal-title">' + uiImg("parol", "md") + '<span>Mundo ng Hiraya</span></h3>' +
       '<div class="clue-box"><b>Magkapatid: Kuya Lakan &amp; Tala</b><br/>Nakatira sina Kuya Lakan at bunsong kapatid niyang si Tala sa Silid-Tulugan. Puwedeng matulog sa kanilang papag anumang oras para laktawan ang Umaga, Dapithapon, Gabi, at Hatinggabi!</div>' +
       '<div class="clue-box"><b>Dapithapon &amp; Tindang Luz</b><br/>Pumasok sa Tindang Luz para bumili kay Aling Luz ng Pandesal, Taho, Halo-Halo, at Kapeng Barako na diretsong naiipon sa iyong Bag.</div>' +
       '<div class="clue-box"><b>Balete &amp; Lubog na Riles ng Diwata</b><br/>Gisingin ang tatlong batong Baybayin (I→II→III), pumasok sa Kabanata 2, at pawiin ang mga Alipato Wisp gamit ang High-VFX Kislap at 3-Hit Extended Attack!</div>' +
@@ -2255,9 +2341,10 @@
 
   function openExitScreen() {
     AUDIO.setEnabled(false);
+    if (window.HirayaOrientation) window.HirayaOrientation.unlockOrientation();
     try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) {}
     openModal(
-      '<h3 class="modal-title">Salamat sa Paglalaro</h3>' +
+      '<h3 class="modal-title">' + uiImg("door", "md") + '<span>Salamat sa Paglalaro</span></h3>' +
       '<p style="font-size:14px;line-height:1.55;color:#ece1c6;margin:0 0 12px;">Naka-save ang progreso nina Kuya Lakan at Tala sa browser. Maaari ka nang bumalik anumang oras.</p>' +
       '<div class="modal-actions"><button class="menu-btn" id="mBack">Bumalik sa Title</button></div>'
     );
@@ -2272,7 +2359,10 @@
     var b = document.getElementById("titleBgmBtn");
     if (!b) return;
     var on = AUDIO.isEnabled();
-    b.textContent = on ? "♪ Ghibli BGM: ON" : "♪ Ghibli BGM: OFF";
+    var ico = document.getElementById("titleBgmIcon");
+    var lbl = document.getElementById("titleBgmLabel");
+    if (ico) ico.src = on ? UI_ICONS.soundOn : UI_ICONS.soundOff;
+    if (lbl) lbl.textContent = on ? "Ghibli BGM: ON" : "Ghibli BGM: OFF";
     b.classList.toggle("playing", on && AUDIO.isRunning());
   }
 
@@ -2385,18 +2475,19 @@
     e.stopPropagation();
     AUDIO.setEnabled(!AUDIO.isEnabled());
     if (AUDIO.isEnabled()) AUDIO.startTitleTheme();
-    document.getElementById("btnSoundToggle").textContent = AUDIO.isEnabled() ? "🔊" : "🔇";
+    var _si = document.getElementById("soundToggleImg"); if (_si) _si.src = AUDIO.isEnabled() ? UI_ICONS.soundOn : UI_ICONS.soundOff;
     syncTitleBgmPill();
   };
 
   document.getElementById("btnPlay").onclick = function () {
     AUDIO.ensure(); AUDIO.sfxUi();
+    if (window.HirayaOrientation && window.HirayaOrientation.canHardwareLock() && window.innerWidth <= 1024) { window.HirayaOrientation.tryLockLandscape(false); }
     document.getElementById("titleScreen").classList.remove("active");
     document.getElementById("charSelect").classList.add("active");
     state.mode = "select";
     updateCharSelectUI();
   };
-  document.getElementById("btnContinue").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); continueSavedGame(); };
+  document.getElementById("btnContinue").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); if (window.HirayaOrientation && window.HirayaOrientation.canHardwareLock() && window.innerWidth <= 1024) { window.HirayaOrientation.tryLockLandscape(true); } continueSavedGame(); };
   document.getElementById("btnSettings").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); openSettingsModal(); };
   document.getElementById("btnAbout").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); openAboutModal(); };
   document.getElementById("btnWorld").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); openWorldModal(); };
@@ -2413,17 +2504,52 @@
     })(rosterCards[rc]);
   }
   document.getElementById("csBackBtn").onclick = function () { AUDIO.sfxUi(); enterTitleScreen(); };
-  document.getElementById("csStartBtn").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); startNewGame(); };
+  document.getElementById("csStartBtn").onclick = function () { AUDIO.ensure(); AUDIO.sfxUi(); if (window.HirayaOrientation && window.HirayaOrientation.canHardwareLock() && window.innerWidth <= 1024) { window.HirayaOrientation.tryLockLandscape(true); } startNewGame(); };
   document.getElementById("btnPauseMenu").onclick = function () { AUDIO.sfxUi(); openPauseModal(); };
   document.getElementById("btnFsToggle").onclick = toggleFullscreen;
   document.getElementById("btnSoundToggle").onclick = function () {
     AUDIO.setEnabled(!AUDIO.isEnabled());
-    document.getElementById("btnSoundToggle").textContent = AUDIO.isEnabled() ? "🔊" : "🔇";
+    var _si = document.getElementById("soundToggleImg"); if (_si) _si.src = AUDIO.isEnabled() ? UI_ICONS.soundOn : UI_ICONS.soundOff;
     syncTitleBgmPill();
   };
-  document.getElementById("dismissRotateBtn").onclick = function () {
-    document.getElementById("rotateBanner").classList.remove("enabled");
-  };
+  var btnLockLs = document.getElementById("btnLockLandscape");
+  if (btnLockLs) {
+    btnLockLs.onclick = function (e) {
+      e.stopPropagation();
+      var msgEl = document.getElementById("lockStatusMsg");
+      if (!window.HirayaOrientation) return;
+      window.HirayaOrientation.tryLockLandscape(true, function (status) {
+        if (!msgEl) return;
+        if (status === "locked") {
+          msgEl.textContent = "Naka-lock na sa Landscape! Naglo-load...";
+        } else if (status === "unsupported") {
+          msgEl.textContent = "Hindi suportado ng browser na ito (hal. iPhone/Safari) ang auto-lock. I-off ang Portrait Orientation Lock sa Control Center at i-ikot ang cellphone.";
+        } else {
+          msgEl.textContent = "Hindi pinayagan ng browser ang auto-rotate. Paki-ikot na lang nang mano-mano ang cellphone sa landscape.";
+        }
+      });
+    };
+  }
+
+  if (window.HirayaOrientation) {
+    state.orientationLocked = window.HirayaOrientation.isPortraitBlocked();
+    window.HirayaOrientation.onChange(function (locked) {
+      state.orientationLocked = locked;
+      if (locked) {
+        resetJoy();
+        keys = {};
+        var promptEl = document.getElementById("interactPrompt");
+        if (promptEl) promptEl.style.display = "none";
+      } else {
+        setTimeout(function () {
+          window.dispatchEvent(new Event("resize"));
+          if (state.mode === "play") {
+            renderer.updateCamera(state, 0.016, true);
+          }
+        }, 60);
+      }
+    });
+  }
   document.getElementById("finaleCh2Btn").onclick = function () { AUDIO.sfxUi(); enterChapter2(); };
   document.getElementById("finaleExploreBtn").onclick = function () { AUDIO.sfxUi(); closeFinaleAndExplore(); };
   document.getElementById("finaleTitleBtn").onclick = function () { AUDIO.sfxUi(); enterTitleScreen(); };
@@ -2442,7 +2568,7 @@
   function frame(now) {
     var dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
-    if (!document.hidden) {
+    if (!document.hidden && !state.orientationLocked) {
       state.time += dt;
       if (state.mode === "title" || state.mode === "splash") {
         renderer.renderTitleMural(state, dt);

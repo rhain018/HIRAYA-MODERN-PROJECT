@@ -7,6 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HIRAYA" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="screen-orientation" content="landscape" />
+  <meta name="x5-orientation" content="landscape" />
+  <meta name="browsermode" content="application" />
   <title>HIRAYA — Kabanata 1 &amp; 2</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
@@ -44,8 +48,11 @@
 
   <!-- TITLE SCREEN (Laika x HIRAYA Animated Menu) -->
   <div id="titleScreen">
-    <button id="titleBgmBtn" type="button" title="Studio Ghibli Instrumental BGM">♪ Ghibli BGM: ON</button>
-    <div class="title-ver-badge">HIRAYA v8 · KABANATA 1 &amp; 2</div>
+    <button id="titleBgmBtn" type="button" title="Studio Ghibli Instrumental BGM">
+      <img id="titleBgmIcon" class="px-ico sm" src="dist/assets/ui/icon-sound-on.png" alt="Audio" />
+      <span id="titleBgmLabel">Ghibli BGM: ON</span>
+    </button>
+    <div class="title-ver-badge">HIRAYA v10 · PIXEL UI</div>
     <nav id="titleMenu" aria-label="Main Menu">
       <button class="laika-btn primary" id="btnPlay" type="button">MAGLARO</button>
       <button class="laika-btn" id="btnContinue" type="button">ITULOY</button>
@@ -61,7 +68,10 @@
     <div class="cs-panel">
       <div class="cs-preview">
         <canvas id="csSpriteCanvas" width="128" height="128"></canvas>
-        <div class="cs-weapon-tag" id="csWeaponTag">🪵 Tungkod ng Silangan</div>
+        <div class="cs-weapon-tag">
+          <img id="csWeaponIcon" class="px-ico sm" src="dist/assets/ui/gear-tungkod.png" alt="Weapon" />
+          <span id="csWeaponTag">Tungkod ng Silangan</span>
+        </div>
       </div>
       <div class="cs-right">
         <div>
@@ -69,10 +79,10 @@
           <div class="cs-role" id="csRole">Kuya ni Tala · Tagapagbantay ng Silangan</div>
           <p class="cs-desc" id="csDesc"></p>
           <div class="cs-stats-preview">
-            <div class="cs-stat-item"><span class="lbl">ATK</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarAtk" style="width:78%"></div></div></div>
-            <div class="cs-stat-item"><span class="lbl">KSL</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarKsl" style="width:58%"></div></div></div>
-            <div class="cs-stat-item"><span class="lbl">AGI</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarAgi" style="width:58%"></div></div></div>
-            <div class="cs-stat-item"><span class="lbl">DEF</span><div class="cs-stat-track"><div class="cs-stat-fill" id="csBarDef" style="width:65%"></div></div></div>
+            <div class="cs-stat-item"><img class="px-ico xs" src="dist/assets/ui/btn-attack.png" alt="ATK" /><span class="lbl">ATK</span><div class="cs-stat-track"><div class="cs-stat-fill atk" id="csBarAtk" style="width:78%"></div></div></div>
+            <div class="cs-stat-item"><img class="px-ico xs" src="dist/assets/ui/btn-kislap.png" alt="KSL" /><span class="lbl">KSL</span><div class="cs-stat-track"><div class="cs-stat-fill ksl" id="csBarKsl" style="width:58%"></div></div></div>
+            <div class="cs-stat-item"><img class="px-ico xs" src="dist/assets/ui/icon-agi.png" alt="AGI" /><span class="lbl">AGI</span><div class="cs-stat-track"><div class="cs-stat-fill agi" id="csBarAgi" style="width:58%"></div></div></div>
+            <div class="cs-stat-item"><img class="px-ico xs" src="dist/assets/ui/icon-def.png" alt="DEF" /><span class="lbl">DEF</span><div class="cs-stat-track"><div class="cs-stat-fill def" id="csBarDef" style="width:65%"></div></div></div>
           </div>
         </div>
         <div class="cs-roster">
@@ -121,7 +131,7 @@
     </div>
   </div>
 
-  <!-- UPGRADED GAMEPLAY HUD -->
+  <!-- UPGRADED GAMEPLAY HUD (EASTWARD PIXEL-ART GRAPHICS) -->
   <div id="hud">
     <div class="hud-top-left">
       <div class="status-card" id="statusCardBtn" title="Buksan ang Profile at Stats (P)">
@@ -132,15 +142,15 @@
         <div class="status-info">
           <div class="status-head">
             <span id="hudName">Lakan</span>
-            <span class="barya-badge" id="baryaBadge">₱15</span>
+            <span class="barya-badge"><img class="px-ico xs" src="dist/assets/ui/icon-barya.png" alt="Barya" /><span id="baryaBadge">₱15</span></span>
           </div>
           <div class="bar-row">
-            <span class="bar-lbl">HP</span>
+            <img class="bar-ico" src="dist/assets/ui/icon-hp.png" alt="HP" />
             <div class="bar-track"><div class="bar-fill hp" id="hpFill" style="width:90%"></div></div>
             <span class="bar-num" id="hpText">90/100</span>
           </div>
           <div class="bar-row">
-            <span class="bar-lbl">MP</span>
+            <img class="bar-ico" src="dist/assets/ui/icon-mp.png" alt="MP" />
             <div class="bar-track"><div class="bar-fill mp" id="mpFill" style="width:80%"></div></div>
             <span class="bar-num" id="mpText">40/50</span>
           </div>
@@ -150,7 +160,7 @@
 
       <div class="quest-pill" id="questPill" title="I-tap para itago/ipakita ang misyon">
         <div class="quest-head">
-          <strong>✦ Misyon</strong>
+          <strong>Misyon</strong>
           <span class="quest-toggle-arrow" id="questToggleArrow">▾</span>
         </div>
         <span id="questText">Suriin ang mesa sa silid para sa Kuwaderno ng Baybayin.</span>
@@ -164,29 +174,52 @@
       <div class="hud-location-strip">
         <div class="zone-badge" id="zoneBadge">Silid-Tulugan</div>
         <button class="time-badge" id="timeBadge" type="button" title="Oras at Araw">
-          <span id="timeBadgeText">🌅 Araw 1 · Dapithapon</span>
+          <img id="timeBadgeIcon" class="px-ico sm" src="dist/assets/ui/icon-dusk.png" alt="Oras" />
+          <span id="timeBadgeText">Araw 1 · Dapithapon</span>
           <div class="time-prog-track"><div class="time-prog-fill" id="timeProgFill"></div></div>
         </button>
       </div>
       <div class="hud-dock">
-        <button class="hud-icon-btn" id="btnBag" type="button" title="Bag (B)">🎒 Bag (1)</button>
-        <button class="hud-icon-btn" id="btnProfile" type="button" title="Profile &amp; Stats (P)">👤</button>
-        <button class="hud-icon-btn" id="btnSoundToggle" type="button" title="Tunog">🔊</button>
-        <button class="hud-icon-btn" id="btnFsToggle" type="button" title="Fullscreen">⛶</button>
-        <button class="hud-icon-btn" id="btnPauseMenu" type="button">Menu</button>
+        <button class="hud-icon-btn img-dock" id="btnBag" type="button" title="Bag (B)">
+          <img class="px-dock-ico" src="dist/assets/ui/icon-bag.png" alt="Bag" />
+          <span class="dock-badge" id="bagCountBadge">1</span>
+        </button>
+        <button class="hud-icon-btn img-dock" id="btnProfile" type="button" title="Profile &amp; Stats (P)">
+          <img class="px-dock-ico" src="dist/assets/ui/icon-profile.png" alt="Profile" />
+          <span class="dock-badge pts" id="profPtsBadge"></span>
+        </button>
+        <button class="hud-icon-btn img-dock" id="btnSoundToggle" type="button" title="Tunog">
+          <img id="soundToggleImg" class="px-dock-ico" src="dist/assets/ui/icon-sound-on.png" alt="Tunog" />
+        </button>
+        <button class="hud-icon-btn img-dock" id="btnFsToggle" type="button" title="Fullscreen">
+          <img class="px-dock-ico" src="dist/assets/ui/icon-fullscreen.png" alt="Fullscreen" />
+        </button>
+        <button class="hud-icon-btn img-dock" id="btnPauseMenu" type="button" title="Menu">
+          <img class="px-dock-ico" src="dist/assets/ui/icon-gear.png" alt="Menu" />
+        </button>
       </div>
     </div>
 
     <div id="interactPrompt"><span class="keycap">E</span><span id="promptLabel">Suriin</span></div>
 
     <div id="touchControls">
-      <div id="joystickZone"><div id="joystickKnob"></div></div>
+      <div id="joystickZone">
+        <div id="joystickKnob"></div>
+      </div>
       <div class="action-pad">
-        <button class="act-btn interact" id="btnInteract" type="button"><span id="btnIntIcon">🔍</span><span id="btnIntLbl">Suriin</span></button>
-        <button class="act-btn kislap" id="btnKislap" type="button">✦<br/>Kislap</button>
-        <button class="act-btn attack" id="btnAttack" type="button">
-          <span>⚔ Atake</span>
+        <button class="act-btn interact" id="btnInteract" type="button" aria-label="Suriin o Usap">
+          <img id="btnIntMedallion" class="medallion-img" src="dist/assets/ui/btn-inspect.png" alt="Suriin" />
+          <span class="ctx-frame-badge" id="btnIntFrame" style="display:none;"><img id="btnIntCtxImg" src="dist/assets/ui/icon-door.png" alt="" /></span>
+          <span class="act-label" id="btnIntLbl">Suriin</span>
+        </button>
+        <button class="act-btn kislap" id="btnKislap" type="button" aria-label="Kislap">
+          <img class="medallion-img" src="dist/assets/ui/btn-kislap.png" alt="Kislap" />
+          <span class="act-label">Kislap</span>
+        </button>
+        <button class="act-btn attack" id="btnAttack" type="button" aria-label="Atake">
+          <img class="medallion-img" src="dist/assets/ui/btn-attack.png" alt="Atake" />
           <span class="combo-pips"><i class="combo-pip" id="cp1"></i><i class="combo-pip" id="cp2"></i><i class="combo-pip" id="cp3"></i></span>
+          <span class="act-label">Atake</span>
         </button>
       </div>
     </div>
@@ -212,7 +245,7 @@
       <div class="ri-title" id="riTitle">Bintanang Capiz</div>
       <div class="ri-text" id="riText"></div>
     </div>
-    <button id="riCloseBtn" type="button">✕ Isara</button>
+    <button id="riCloseBtn" type="button">Isara</button>
   </div>
 
   <!-- MODAL -->
@@ -223,10 +256,32 @@
   <!-- TOAST -->
   <div id="toast"></div>
 
-  <!-- NON-BLOCKING PORTRAIT HINT -->
-  <div id="rotateBanner" class="enabled">
-    <span>📱 I-ikot sa landscape para mas malinaw ang laro.</span>
-    <button id="dismissRotateBtn" type="button">OK</button>
+  <!-- MANDATORY FULL-SCREEN LANDSCAPE LOCK OVERLAY -->
+  <div id="landscapeLock" role="alertdialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-emblem">
+        <img src="icons/icon-192.png" alt="HIRAYA" class="lock-app-icon" />
+      </div>
+      <div class="lock-phone-stage" aria-hidden="true">
+        <div class="lock-phone">
+          <div class="lock-phone-notch"></div>
+          <div class="lock-phone-screen">H</div>
+        </div>
+        <div class="lock-rotate-arrow">↻</div>
+      </div>
+      <div class="lock-kicker">HIRAYA · NAKA-LOCK SA LANDSCAPE</div>
+      <h2 class="lock-title" id="lockTitle">I-ikot ang Cellphone</h2>
+      <p class="lock-desc">
+        Pahiga (<b>Landscape</b>) lang nilalaro ang HIRAYA para buo ang mapa at kumportable ang mga kontrol.
+      </p>
+      <button class="menu-btn cta lock-btn" id="btnLockLandscape" type="button">
+        <img class="px-ico sm" src="dist/assets/ui/icon-fullscreen.png" alt="" />
+        <span>Fullscreen &amp; Lock Landscape</span>
+      </button>
+      <p class="lock-note" id="lockStatusMsg">
+        Sa iPhone/Safari: i-off ang Portrait Orientation Lock sa Control Center at i-ikot ang phone.
+      </p>
+    </div>
   </div>
 
   <div id="errBar"></div>

@@ -1,7 +1,7 @@
 {
   "name": "hiraya-game",
-  "version": "8.0.0",
-  "description": "HIRAYA v8 \u2014 Handcrafted Capiz & Brass RPG UI Overhaul, Ergonomic Thumb-Arc Controls, Quick Merienda Belt, Bag/Profile/Stats & Full Ch.1-2",
+  "version": "10.0.0",
+  "description": "HIRAYA v10 \u2014 Full Eastward-Style Pixel-Art UI Graphics (34 Transparent Icons, Riveted Action Medallions, Compass Joystick), Landscape Lock, Bag/Profile/Stats & Ch.1-2",
   "scripts": {
     "build": "node scripts/build.cjs",
     "check": "node scripts/check-all.cjs",

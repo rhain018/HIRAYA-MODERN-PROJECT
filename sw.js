@@ -1,5 +1,5 @@
-/* HIRAYA v6 — Offline PWA Service Worker */
-const CACHE_NAME = 'hiraya-v8-cache-1';
+/* HIRAYA v10 — Offline PWA Service Worker (Includes 34 Pixel-Art UI Graphics) */
+const CACHE_NAME = 'hiraya-v10-cache-1';
 const ASSETS = [
   "./",
   "./index.html",
@@ -48,7 +48,41 @@ const ASSETS = [
   "./dist/assets/balete/occluders/foreground-fence.png",
   "./dist/assets/balete/occluders/bridge-railing.png",
   "./dist/assets/diwata_station/occluders/lantern-gantry.png",
-  "./dist/assets/diwata_station/occluders/lower-water-fg.png"
+  "./dist/assets/diwata_station/occluders/lower-water-fg.png",
+  "./dist/assets/ui/btn-attack.png",
+  "./dist/assets/ui/btn-inspect.png",
+  "./dist/assets/ui/btn-kislap.png",
+  "./dist/assets/ui/btn-talk.png",
+  "./dist/assets/ui/gear-parol.png",
+  "./dist/assets/ui/gear-tungkod.png",
+  "./dist/assets/ui/icon-agi.png",
+  "./dist/assets/ui/icon-bag.png",
+  "./dist/assets/ui/icon-barya.png",
+  "./dist/assets/ui/icon-bed.png",
+  "./dist/assets/ui/icon-day.png",
+  "./dist/assets/ui/icon-def.png",
+  "./dist/assets/ui/icon-door.png",
+  "./dist/assets/ui/icon-dusk.png",
+  "./dist/assets/ui/icon-fullscreen.png",
+  "./dist/assets/ui/icon-gear.png",
+  "./dist/assets/ui/icon-hp.png",
+  "./dist/assets/ui/icon-midnight.png",
+  "./dist/assets/ui/icon-mp.png",
+  "./dist/assets/ui/icon-night.png",
+  "./dist/assets/ui/icon-paw.png",
+  "./dist/assets/ui/icon-profile.png",
+  "./dist/assets/ui/icon-shop.png",
+  "./dist/assets/ui/icon-sound-off.png",
+  "./dist/assets/ui/icon-sound-on.png",
+  "./dist/assets/ui/item-agimat.png",
+  "./dist/assets/ui/item-barako.png",
+  "./dist/assets/ui/item-halohalo.png",
+  "./dist/assets/ui/item-notebook.png",
+  "./dist/assets/ui/item-pandesal.png",
+  "./dist/assets/ui/item-taho.png",
+  "./dist/assets/ui/item-transistor.png",
+  "./dist/assets/ui/joy-knob.png",
+  "./dist/assets/ui/joy-ring.png"
 ];
 
 self.addEventListener('install', (e) => {
